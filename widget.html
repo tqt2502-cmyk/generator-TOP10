@@ -1,0 +1,251 @@
+<div id="top10-nhacai-widget" class="top10-widget-container">
+  <style>
+    #top10-nhacai-widget {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+      box-sizing: border-box;
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 15px;
+      background: #f8fafc;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      color: #1e293b;
+    }
+    #top10-nhacai-widget * {
+      box-sizing: border-box;
+    }
+    .top10-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    .top10-header h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+    }
+    .top10-header h2 span {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .top10-header p {
+      font-size: 14px;
+      color: #64748b;
+      margin: 0;
+    }
+    .top10-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .top10-item {
+      display: grid;
+      grid-template-columns: 50px 100px 1fr 140px 150px;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      transition: all 0.2s ease-in-out;
+      position: relative;
+    }
+    .top10-item:hover {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      border-color: #cbd5e1;
+    }
+    .top10-badge-top {
+      position: absolute;
+      top: -1px;
+      left: 15px;
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 8px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 0 0 4px 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .top10-rank {
+      font-size: 20px;
+      font-weight: 800;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .top10-item:nth-child(1) .top10-rank { color: #fbbf24; font-size: 24px; }
+    .top10-item:nth-child(2) .top10-rank { color: #94a3b8; font-size: 22px; }
+    .top10-item:nth-child(3) .top10-rank { color: #b45309; font-size: 20px; }
+    
+    .top10-logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-right: 12px;
+    }
+    .top10-logo {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      width: 80px;
+      text-align: center;
+    }
+    .top10-item:nth-child(1) .top10-logo { background: linear-gradient(135deg, #1e3a8a, #0f172a); }
+    .top10-item:nth-child(2) .top10-logo { background: linear-gradient(135deg, #065f46, #0f172a); }
+    .top10-item:nth-child(3) .top10-logo { background: linear-gradient(135deg, #7c2d12, #0f172a); }
+
+    .top10-info h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      color: #0f172a;
+    }
+    .top10-rating {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #fbbf24;
+      font-size: 13px;
+    }
+    .top10-rating-num {
+      color: #64748b;
+      font-weight: 600;
+      font-size: 11px;
+      margin-left: 2px;
+    }
+    .top10-promo {
+      font-size: 12px;
+      color: #ef4444;
+      font-weight: 600;
+      line-height: 1.4;
+      border-left: 2px solid #fecaca;
+      padding-left: 10px;
+    }
+    .top10-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .top10-btn {
+      display: block;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.15s ease-in-out;
+    }
+    .top10-btn-bet {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+    }
+    .top10-btn-bet:hover {
+      background: linear-gradient(135deg, #059669, #047857);
+      transform: translateY(-1px);
+    }
+    .top10-btn-rev {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .top10-btn-rev:hover {
+      background: #e2e8f0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .top10-item {
+        grid-template-columns: 40px 100px 1fr;
+        grid-template-rows: auto auto;
+        gap: 10px;
+        padding: 16px;
+      }
+      .top10-promo {
+        grid-column: 1 / -1;
+        border-left: none;
+        border-top: 1px dashed #e2e8f0;
+        padding-left: 0;
+        padding-top: 8px;
+        margin-top: 4px;
+      }
+      .top10-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+      }
+      .top10-btn {
+        flex: 1;
+      }
+    }
+  </style>
+
+  <div class="top10-header">
+    <h2>Bảng xếp hạng <span>Top 10 Nhà Cái Uy Tín</span> Nhất 2026</h2>
+    <p>Cập nhật tự động dựa trên đánh giá người dùng, khuyến mãi và tốc độ rút tiền</p>
+  </div>
+
+  <div class="top10-list" id="top10-list-container">
+    <!-- Items sẽ được sinh tự động bằng JS dưới đây -->
+  </div>
+
+  <script>
+    (function() {
+      // Dữ liệu Top 10 nhà cái để viết công cụ SEO dễ dàng chỉnh sửa
+      const data = [
+        { name: "W88", rating: 5.0, votes: 12450, promo: "Thưởng 100% chào mừng lên đến 6,150,000 VND", linkBet: "#", linkRev: "#", isHot: true },
+        { name: "M88", rating: 4.9, votes: 9820, promo: "Tặng 188% lần gửi tiền đầu tiên & hoàn trả 0.8%", linkBet: "#", linkRev: "#", isHot: true },
+        { name: "FUN88", rating: 4.8, votes: 8740, promo: "Nhận ngay 150k cược miễn phí khi đăng ký mới", linkBet: "#", linkRev: "#", isHot: false },
+        { name: "FB88", rating: 4.8, votes: 7650, promo: "Thưởng ngay 2 triệu đồng cho thành viên mới", linkBet: "#", linkRev: "#", isHot: false },
+        { name: "188BET", rating: 4.7, votes: 8120, promo: "Cơ hội nhận iPhone 15 Pro Max & Thưởng 100%", linkBet: "#", linkRev: "#", isHot: false },
+        { name: "BK8", rating: 4.7, votes: 6540, promo: "Chào mừng thể thao nhận ngay thưởng 200%", linkBet: "#", linkRev: "#", isHot: false },
+        { name: "Dafabet", rating: 4.6, votes: 5430, promo: "Hoàn trả 100% vé cược đầu tiên tại Thể thao", linkBet: "#", linkRev: "#", isHot: false },
+        { name: "V9BET", rating: 4.5, votes: 4320, promo: "Thưởng gửi tiền lần đầu lên đến 3,000,000 VND", linkBet: "#", linkRev: "#", isHot: false },
+        { name: "KTO", rating: 4.5, votes: 3210, promo: "Cá cược không rủi ro, hoàn tiền 100% cược đầu", linkBet: "#", linkRev: "#", isHot: false },
+        { name: "Fi88", rating: 4.4, votes: 2980, promo: "Tặng 100% tiền gửi lần đầu lên tới 6 triệu đồng", linkBet: "#", linkRev: "#", isHot: false }
+      ];
+
+      const container = document.getElementById("top10-list-container");
+      container.innerHTML = data.map((item, index) => {
+        const stars = Array(5).fill("★").map((star, i) => {
+          return `<span style="color: ${i < Math.round(item.rating) ? '#fbbf24' : '#cbd5e1'}">★</span>`;
+        }).join("");
+
+        return `
+          <div class="top10-item">
+            ${item.isHot ? '<span class="top10-badge-top">UY TÍN</span>' : ''}
+            <div class="top10-rank">#${index + 1}</div>
+            <div class="top10-logo-container">
+              <div class="top10-logo">${item.name}</div>
+            </div>
+            <div class="top10-info">
+              <h3>Nhà cái ${item.name}</h3>
+              <div class="top10-rating">
+                <span class="stars">${stars}</span>
+                <span class="top10-rating-num">${item.rating}/5 (${item.votes.toLocaleString()} vote)</span>
+              </div>
+            </div>
+            <div class="top10-promo">
+              ${item.promo}
+            </div>
+            <div class="top10-actions">
+              <a href="${item.linkBet}" class="top10-btn top10-btn-bet" target="_blank" rel="nofollow">CƯỢC NGAY</a>
+              <a href="${item.linkRev}" class="top10-btn top10-btn-rev" target="_blank">Đánh Giá</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    })();
+  </script>
+</div>
+<!-- KẾT THÚC ĐOẠN MÃ NHÚNG TOP 10 NHÀ CÁI UY TÍN -->
