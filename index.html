@@ -359,6 +359,73 @@
       font-weight: 600;
     }
 
+    .code-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .tab-btn:hover {
+      color: #ffffff;
+    }
+    
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-action-sub {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    
+    .btn-action-sub:hover {
+      background: rgba(56, 189, 248, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .btn-copy-tab {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-copy-tab:hover {
+      background: rgba(16, 185, 129, 0.3);
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(-5px); }
       to { opacity: 1; transform: translateY(0); }
@@ -472,8 +539,14 @@
       <div id="nhacai-list"></div>
       
       <button class="btn-add" onclick="addNewRow()">+ Thêm Nhà Cái Mới</button>
-      <button class="btn-action-generate" onclick="generateWidgetCode()">Copy Mã Nhúng HTML</button>
-      <div id="copy-status-bubble" class="copy-status-bubble">Đã sao chép mã nhúng thành công!</div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button class="btn-action-generate" onclick="copyCode('full')">Copy Mã Nhúng Gộp (HTML + CSS)</button>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <button class="btn-action-sub" onclick="copyCode('html')">Copy Mã HTML Riêng</button>
+          <button class="btn-action-sub" onclick="copyCode('css')">Copy Mã CSS Riêng</button>
+        </div>
+      </div>
+      <div id="copy-status-bubble" class="copy-status-bubble">Đã sao chép thành công!</div>
     </div>
 
     <!-- PREVIEW BÊN PHẢI -->
@@ -485,51 +558,61 @@
       <div class="preview-box" id="widget-preview-area"></div>
       
       <div class="panel-title" style="margin-top: 30px;">
-        Mã HTML Tự Động Sinh
+        Mã Tự Động Sinh
         <span style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">Code</span>
       </div>
+      
+      <div class="code-tabs">
+        <button type="button" class="tab-btn active" id="tab-btn-full" onclick="switchCodeTab('full')">HTML + CSS (Gộp)</button>
+        <button type="button" class="tab-btn" id="tab-btn-html" onclick="switchCodeTab('html')">Mã HTML Riêng</button>
+        <button type="button" class="tab-btn" id="tab-btn-css" onclick="switchCodeTab('css')">Mã CSS Riêng</button>
+      </div>
+      
       <textarea class="code-output" id="code-output-area" readonly onclick="this.select()"></textarea>
+      <button type="button" class="btn-copy-tab" style="margin-top: 10px;" onclick="copyCurrentTabCode()">Copy Mã Đang Chọn</button>
     </div>
 
   </div>
 
   <script>
-    // Ngân hàng 30 câu khuyến mãi thu hút, đa dạng chủ đề
+    // Ngân hàng 30 câu khuyến mãi thu hút, đa dạng chủ đề (Có chứa {brand})
     const promoPool = [
-      "Thưởng ngay 100% nạp lần đầu lên đến 5,000,000 VND",
-      "Hoàn trả thể thao không giới hạn lên đến 1.5% mỗi ngày",
-      "Tặng ngay 150k tiền cược miễn phí khi xác minh tài khoản",
-      "Bảo hiểm cược thua thể thao lên đến 10% hàng tuần",
-      "Tải app nhận ngay code trải nghiệm 99k miễn phí",
-      "Thưởng gửi tiền giờ vàng nhận thêm 10% giá trị nạp",
-      "Chào mừng slot game tặng thưởng lên đến 150%",
-      "Cơ hội trúng siêu xe & iPhone 15 Pro Max mỗi tháng",
-      "Thưởng nạp lại hàng tuần lên đến 2,000,000 VND",
-      "Đăng ký hôm nay, nhận vòng quay may mắn miễn phí",
-      "Siêu hoàn trả Slot & Bắn cá lên tới 2% không giới hạn",
-      "Thưởng sinh nhật thành viên Vip lên đến 8,888,000 VND",
-      "Cá cược Esport hoàn trả vé cược đầu tiên 100%",
-      "Khuyến mãi độc quyền: Gửi tiền liền tay nhận ngay 100k",
-      "Vé cược may mắn - Nhận thưởng nhân đôi lên tới 10 Triệu",
-      "Giới thiệu bạn bè tham gia nhận ngay hoa hồng 500k",
-      "Thưởng nạp lần hai siêu hấp dẫn lên tới 50%",
-      "Độc quyền sảnh Casino: Hoàn trả mỗi ngày 1.2%",
-      "Bảo hiểm cược xiên thua 1 chân hoàn tiền 100%",
-      "Thử thách thể thao - Đạt chuỗi thắng nhận 5 Triệu VND",
-      "Chào mừng Live Casino nhận ngay quà tặng 2,000,000 VND",
-      "Hoàn trả VIP độc quyền hàng tuần lên đến 2.5%",
-      "Tích lũy doanh thu tuần nhận thưởng tri ân cực lớn",
-      "Nạp tiền qua ví điện tử nhận ngay ưu đãi thêm 2%",
-      "Cược càng nhiều, thưởng càng lớn - Quà tặng bất ngờ",
-      "Lễ hội nạp tiền - Đua top nạp nhận vàng 9999",
-      "Hoàn trả cược xiên thể thao không giới hạn hàng ngày",
-      "Đăng ký tài khoản VIP nhận ngay gói bảo hiểm 20 Triệu",
-      "Khuyến mãi nạp đầu bắn cá nhận ngay 3,888,000 VND",
-      "Thưởng chào mừng game bài 3D nhận ngay 100% thẻ nạp"
+      "{brand} thưởng ngay 100% nạp lần đầu lên đến 5,000,000 VND",
+      "Hoàn trả thể thao không giới hạn lên đến 1.5% mỗi ngày tại {brand}",
+      "Tặng ngay 150k tiền cược miễn phí khi xác minh tài khoản {brand}",
+      "Bảo hiểm cược thua thể thao lên đến 10% hàng tuần cùng {brand}",
+      "Tải app {brand} nhận ngay code trải nghiệm 99k miễn phí",
+      "Thưởng gửi tiền giờ vàng tại {brand} nhận thêm 10% giá trị nạp",
+      "Chào mừng slot game {brand} tặng thưởng lên đến 150%",
+      "Cơ hội trúng siêu xe & iPhone 15 Pro Max mỗi tháng tại {brand}",
+      "Thưởng nạp lại hàng tuần lên đến 2,000,000 VND từ {brand}",
+      "Đăng ký {brand} hôm nay, nhận vòng quay may mắn miễn phí",
+      "Siêu hoàn trả Slot & Bắn cá lên tới 2% không giới hạn ở {brand}",
+      "Thưởng sinh nhật thành viên VIP {brand} lên đến 8,888,000 VND",
+      "Cá cược Esport {brand} hoàn trả vé cược đầu tiên 100%",
+      "Khuyến mãi độc quyền {brand}: Gửi tiền liền tay nhận ngay 100k",
+      "Vé cược may mắn {brand} - Nhận thưởng nhân đôi lên tới 10 Triệu",
+      "Giới thiệu bạn bè tham gia {brand} nhận ngay hoa hồng 500k",
+      "Thưởng nạp lần hai siêu hấp dẫn lên tới 50% tại {brand}",
+      "Độc quyền sảnh Casino {brand}: Hoàn trả mỗi ngày 1.2%",
+      "Bảo hiểm cược xiên {brand} thua 1 chân hoàn tiền 100%",
+      "Thử thách thể thao {brand} - Đạt chuỗi thắng nhận 5 Triệu VND",
+      "Chào mừng Live Casino {brand} nhận ngay quà tặng 2,000,000 VND",
+      "Hoàn trả VIP độc quyền hàng tuần tại {brand} lên đến 2.5%",
+      "Tích lũy doanh thu tuần tại {brand} nhận thưởng tri ân cực lớn",
+      "Nạp tiền {brand} qua ví điện tử nhận ngay ưu đãi thêm 2%",
+      "Cược càng nhiều tại {brand}, thưởng càng lớn - Quà tặng bất ngờ",
+      "Lễ hội nạp tiền {brand} - Đua top nạp nhận vàng 9999",
+      "Hoàn trả cược xiên thể thao không giới hạn hàng ngày tại {brand}",
+      "Đăng ký tài khoản VIP {brand} nhận ngay gói bảo hiểm 20 Triệu",
+      "Khuyến mãi nạp đầu bắn cá {brand} nhận ngay 3,888,000 VND",
+      "Thưởng chào mừng game bài 3D {brand} nhận ngay 100% thẻ nạp"
     ];
 
-    function getRandomPromo() {
-      return promoPool[Math.floor(Math.random() * promoPool.length)];
+    function getRandomPromo(brandName = "") {
+      const template = promoPool[Math.floor(Math.random() * promoPool.length)];
+      const name = (brandName && String(brandName).trim()) ? String(brandName).trim() : "Nhà Cái";
+      return template.replace(/\{brand\}/g, name);
     }
 
     function getRandomVotes() {
@@ -538,9 +621,9 @@
 
     // Dữ liệu mặc định ban đầu
     let items = [
-      { name: "W88", rating: 5, votes: 12450, promo: "Thưởng 100% chào mừng lên đến 6,150,000 VND", logoUrl: "LOGO_W88.webp", linkBet: "#", linkRev: "/danh-gia-w88", isHot: true },
-      { name: "M88", rating: 4.9, votes: 9820, promo: "Tặng 188% lần gửi tiền đầu tiên & hoàn trả 0.8%", logoUrl: "LOGO_M88.webp", linkBet: "#", linkRev: "/danh-gia-m88", isHot: true },
-      { name: "FUN88", rating: 4.8, votes: 8740, promo: "Nhận ngay 150k cược miễn phí khi đăng ký mới", logoUrl: "LOGO_FUN88.webp", linkBet: "#", linkRev: "/danh-gia-fun88", isHot: false }
+      { name: "W88", rating: 5, votes: 12450, promo: "W88 thưởng ngay 100% nạp lần đầu lên đến 6,150,000 VND", logoUrl: "LOGO_W88.webp", linkBet: "#", linkRev: "/danh-gia-w88", isHot: true },
+      { name: "M88", rating: 4.9, votes: 9820, promo: "M88 tặng 188% lần gửi tiền đầu tiên & hoàn trả 0.8%", logoUrl: "LOGO_M88.webp", linkBet: "#", linkRev: "/danh-gia-m88", isHot: true },
+      { name: "FUN88", rating: 4.8, votes: 8740, promo: "Tặng ngay 150k tiền cược miễn phí khi xác minh tài khoản FUN88", logoUrl: "LOGO_FUN88.webp", linkBet: "#", linkRev: "/danh-gia-fun88", isHot: false }
     ];
 
     function renderRows() {
@@ -615,7 +698,8 @@
     }
 
     function randomizeRowPromo(index) {
-      const newPromo = getRandomPromo();
+      const brandName = items[index] ? items[index].name : "";
+      const newPromo = getRandomPromo(brandName);
       items[index].promo = newPromo;
       document.getElementById(`input-promo-${index}`).value = newPromo;
       updatePreview();
@@ -625,18 +709,21 @@
       items[index][field] = value;
       if (field === 'name') {
         const headerEl = document.querySelectorAll(".nhacai-badge-num")[index];
-        headerEl.textContent = `Vị trí #${index + 1} - ${value || 'Chưa đặt tên'}`;
+        if (headerEl) {
+          headerEl.textContent = `Vị trí #${index + 1} - ${value || 'Chưa đặt tên'}`;
+        }
       }
       updatePreview();
     }
 
     function addNewRow() {
-      const randomPromo = getRandomPromo();
+      const brandName = "Nhà Cái Mới";
+      const randomPromo = getRandomPromo(brandName);
       const randomRating = parseFloat((4.2 + Math.random() * 0.8).toFixed(1));
       const randomVotes = getRandomVotes();
 
       items.push({ 
-        name: "Nhà Cái Mới", 
+        name: brandName, 
         rating: randomRating, 
         votes: randomVotes, 
         promo: randomPromo, 
@@ -915,9 +1002,29 @@
       return base + logoUrl;
     }
 
-    function buildHTMLCode() {
-      const title = document.getElementById("cfg-title").value;
-      const desc = document.getElementById("cfg-desc").value;
+    let activeTab = 'full';
+
+    function switchCodeTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.code-tabs .tab-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById(`tab-btn-${tab}`);
+      if (activeBtn) activeBtn.classList.add('active');
+      updateCodeOutputArea();
+    }
+
+    function updateCodeOutputArea() {
+      const outputArea = document.getElementById("code-output-area");
+      if (!outputArea) return;
+      if (activeTab === 'css') {
+        outputArea.value = buildCSSCode();
+      } else if (activeTab === 'html') {
+        outputArea.value = buildHTMLOnlyCode();
+      } else {
+        outputArea.value = buildFullCode();
+      }
+    }
+
+    function buildCSSCode() {
       const maxWidth = document.getElementById("cfg-max-width").value || "900";
       const colorBtn = document.getElementById("cfg-color-btn").value;
       const colorText = document.getElementById("cfg-color-text").value;
@@ -934,86 +1041,90 @@
       const colorCardBg = isCardTrans ? 'transparent' : document.getElementById("cfg-color-card-bg").value;
       const colorBorder = isBorderTrans ? 'transparent' : document.getElementById("cfg-color-border").value;
 
+      return `#top10-nhacai-widget {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  box-sizing: border-box;
+  max-width: ${maxWidth}px;
+  margin: 20px auto;
+  padding: 15px;
+  background: ${colorBg};
+  border-radius: 16px;
+  border: 1px solid ${colorBorder};
+  color: ${colorTextMain};
+}
+#top10-nhacai-widget * { box-sizing: border-box; }
+.top10-header { text-align: center; margin-bottom: 25px; }
+.top10-header h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: ${colorTextMain};
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+}
+.top10-header h2 span {
+  background: linear-gradient(135deg, ${colorText}, #881337);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.top10-header p { font-size: 14px; color: ${colorTextMuted}; margin: 0; }
+.top10-list { display: flex; flex-direction: column; gap: 12px; }
+.top10-item {
+  display: grid;
+  grid-template-columns: 50px 110px 1fr 140px 150px;
+  align-items: center;
+  background: ${colorCardBg};
+  border: 1px solid ${colorBorder};
+  border-radius: 12px;
+  padding: 12px 16px;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+}
+.top10-item:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04); border-color: ${colorBtn}; }
+.top10-badge-top {
+  position: absolute;
+  top: -1px;
+  left: 15px;
+  background: #e11d48;
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 0 0 4px 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 10;
+}
+.top10-rank { font-size: 20px; font-weight: 800; color: #94a3b8; display: flex; align-items: center; justify-content: center; }
+.top10-item:nth-child(1) .top10-rank { color: #fbbf24; font-size: 24px; }
+.top10-item:nth-child(2) .top10-rank { color: #94a3b8; font-size: 22px; }
+.top10-item:nth-child(3) .top10-rank { color: #b45309; font-size: 20px; }
+.top10-logo-container { display: flex; align-items: center; justify-content: center; padding-right: 12px; }
+.top10-logo-container img { max-width: 80px; max-height: 40px; object-fit: contain; }
+.top10-logo-text { font-size: 14px; font-weight: 800; color: #ffffff; background: #1e293b; padding: 6px 12px; border-radius: 6px; }
+.top10-info h3 { font-size: 16px; font-weight: 700; margin: 0 0 4px 0; color: ${colorTextMain}; }
+.top10-rating { display: flex; align-items: center; gap: 4px; color: #fbbf24; font-size: 13px; }
+.top10-rating-num { color: ${colorTextMuted}; font-weight: 600; font-size: 11px; margin-left: 2px; }
+.top10-promo { font-size: 12px; color: #ef4444; font-weight: 600; line-height: 1.4; border-left: 2px solid #fecaca; padding-left: 10px; }
+.top10-actions { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.top10-btn { display: block; text-align: center; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; transition: all 0.15s ease-in-out; }
+.top10-btn-bet { background: ${colorBtn}; color: ${colorBtnText}; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.15); }
+.top10-btn-bet:hover { opacity: 0.9; transform: translateY(-1px); }
+.top10-btn-rev { background: #f1f5f9; color: ${colorRevText}; border: 1px solid ${colorBorder}; }
+.top10-btn-rev:hover { background: #e2e8f0; }
+@media (max-width: 768px) {
+  .top10-item { grid-template-columns: 40px 100px 1fr; grid-template-rows: auto auto; gap: 10px; padding: 16px; }
+  .top10-promo { grid-column: 1 / -1; border-left: none; border-top: 1px dashed #e2e8f0; padding-left: 0; padding-top: 8px; margin-top: 4px; }
+  .top10-actions { grid-column: 1 / -1; flex-direction: row; }
+  .top10-btn { flex: 1; }
+}`;
+    }
+
+    function buildHTMLOnlyCode() {
+      const title = document.getElementById("cfg-title").value;
+      const desc = document.getElementById("cfg-desc").value;
+
       return `<div id="top10-nhacai-widget" class="top10-widget-container">
-  <style>
-    #top10-nhacai-widget {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-      box-sizing: border-box;
-      max-width: ${maxWidth}px;
-      margin: 20px auto;
-      padding: 15px;
-      background: ${colorBg};
-      border-radius: 16px;
-      border: 1px solid ${colorBorder};
-      color: ${colorTextMain};
-    }
-    #top10-nhacai-widget * { box-sizing: border-box; }
-    .top10-header { text-align: center; margin-bottom: 25px; }
-    .top10-header h2 {
-      font-size: 24px;
-      font-weight: 800;
-      color: ${colorTextMain};
-      margin: 0 0 8px 0;
-      text-transform: uppercase;
-      letter-spacing: -0.5px;
-    }
-    .top10-header h2 span {
-      background: linear-gradient(135deg, ${colorText}, #881337);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .top10-header p { font-size: 14px; color: ${colorTextMuted}; margin: 0; }
-    .top10-list { display: flex; flex-direction: column; gap: 12px; }
-    .top10-item {
-      display: grid;
-      grid-template-columns: 50px 110px 1fr 140px 150px;
-      align-items: center;
-      background: ${colorCardBg};
-      border: 1px solid ${colorBorder};
-      border-radius: 12px;
-      padding: 12px 16px;
-      transition: all 0.2s ease-in-out;
-      position: relative;
-    }
-    .top10-item:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04); border-color: ${colorBtn}; }
-    .top10-badge-top {
-      position: absolute;
-      top: -1px;
-      left: 15px;
-      background: #e11d48;
-      color: #ffffff;
-      font-size: 8px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 0 0 4px 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      z-index: 10;
-    }
-    .top10-rank { font-size: 20px; font-weight: 800; color: #94a3b8; display: flex; align-items: center; justify-content: center; }
-    .top10-item:nth-child(1) .top10-rank { color: #fbbf24; font-size: 24px; }
-    .top10-item:nth-child(2) .top10-rank { color: #94a3b8; font-size: 22px; }
-    .top10-item:nth-child(3) .top10-rank { color: #b45309; font-size: 20px; }
-    .top10-logo-container { display: flex; align-items: center; justify-content: center; padding-right: 12px; }
-    .top10-logo-container img { max-width: 80px; max-height: 40px; object-fit: contain; }
-    .top10-logo-text { font-size: 14px; font-weight: 800; color: #ffffff; background: #1e293b; padding: 6px 12px; border-radius: 6px; }
-    .top10-info h3 { font-size: 16px; font-weight: 700; margin: 0 0 4px 0; color: ${colorTextMain}; }
-    .top10-rating { display: flex; align-items: center; gap: 4px; color: #fbbf24; font-size: 13px; }
-    .top10-rating-num { color: ${colorTextMuted}; font-weight: 600; font-size: 11px; margin-left: 2px; }
-    .top10-promo { font-size: 12px; color: #ef4444; font-weight: 600; line-height: 1.4; border-left: 2px solid #fecaca; padding-left: 10px; }
-    .top10-actions { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
-    .top10-btn { display: block; text-align: center; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; transition: all 0.15s ease-in-out; }
-    .top10-btn-bet { background: ${colorBtn}; color: ${colorBtnText}; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.15); }
-    .top10-btn-bet:hover { opacity: 0.9; transform: translateY(-1px); }
-    .top10-btn-rev { background: #f1f5f9; color: ${colorRevText}; border: 1px solid ${colorBorder}; }
-    .top10-btn-rev:hover { background: #e2e8f0; }
-    @media (max-width: 768px) {
-      .top10-item { grid-template-columns: 40px 100px 1fr; grid-template-rows: auto auto; gap: 10px; padding: 16px; }
-      .top10-promo { grid-column: 1 / -1; border-left: none; border-top: 1px dashed #e2e8f0; padding-left: 0; padding-top: 8px; margin-top: 4px; }
-      .top10-actions { grid-column: 1 / -1; flex-direction: row; }
-      .top10-btn { flex: 1; }
-    }
-  </style>
   <div class="top10-header">
     <h2>Bảng xếp hạng <span>${title}</span></h2>
     <p>${desc}</p>
@@ -1049,23 +1160,53 @@
 </div>`;
     }
 
+    function buildFullCode() {
+      const css = buildCSSCode();
+      const html = buildHTMLOnlyCode();
+      return html.replace(
+        '<div id="top10-nhacai-widget" class="top10-widget-container">',
+        `<div id="top10-nhacai-widget" class="top10-widget-container">\n  <style>\n${css.split('\n').map(line => '    ' + line).join('\n')}\n  </style>`
+      );
+    }
+
     function updatePreview() {
-      const code = buildHTMLCode();
-      document.getElementById("code-output-area").value = code;
-      
+      updateCodeOutputArea();
       const previewArea = document.getElementById("widget-preview-area");
-      previewArea.innerHTML = code;
+      if (previewArea) {
+        previewArea.innerHTML = buildFullCode();
+      }
+    }
+
+    function copyCode(type) {
+      let textToCopy = "";
+      let label = "";
+      if (type === 'css') {
+        textToCopy = buildCSSCode();
+        label = "mã CSS riêng";
+      } else if (type === 'html') {
+        textToCopy = buildHTMLOnlyCode();
+        label = "mã HTML riêng";
+      } else {
+        textToCopy = buildFullCode();
+        label = "mã nhúng gộp (HTML + CSS)";
+      }
+
+      navigator.clipboard.writeText(textToCopy);
+
+      const bubble = document.getElementById("copy-status-bubble");
+      if (bubble) {
+        bubble.textContent = `Đã sao chép ${label} thành công!`;
+        bubble.style.display = "block";
+        setTimeout(() => { bubble.style.display = "none"; }, 3000);
+      }
+    }
+
+    function copyCurrentTabCode() {
+      copyCode(activeTab);
     }
 
     function generateWidgetCode() {
-      const copyText = document.getElementById("code-output-area");
-      copyText.select();
-      copyText.setSelectionRange(0, 99999);
-      navigator.clipboard.writeText(copyText.value);
-
-      const bubble = document.getElementById("copy-status-bubble");
-      bubble.style.display = "block";
-      setTimeout(() => { bubble.style.display = "none"; }, 3000);
+      copyCode('full');
     }
 
     // Khởi tạo
