@@ -531,9 +531,15 @@
         </div>
       </div>
 
-      <div class="panel-title" style="margin-top: 35px;">
-        Danh Sách Nhà Cái
-        <span style="background: rgba(16, 185, 129, 0.15); color: #10b981;">Dữ Liệu</span>
+      <div class="panel-title" style="margin-top: 35px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <div>
+          Danh Sách Nhà Cái
+          <span style="background: rgba(16, 185, 129, 0.15); color: #10b981; margin-left: 6px;">Dữ Liệu</span>
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <button type="button" class="btn-import" style="margin: 0; padding: 5px 10px; font-size: 11px;" onclick="randomizeAllVotesDescending()" title="Random lại toàn bộ vote giảm dần từ trên xuống dưới">Random Vote (Cao → Thấp)</button>
+          <button type="button" class="btn-import" style="margin: 0; padding: 5px 10px; font-size: 11px;" onclick="randomizeAllPromos()" title="Random lại toàn bộ khuyến mãi">Random Promo</button>
+        </div>
       </div>
       
       <div id="nhacai-list"></div>
@@ -616,7 +622,38 @@
     }
 
     function getRandomVotes() {
-      return Math.floor(1500 + Math.random() * 16500);
+      return Math.floor(15000 + Math.random() * 20000);
+    }
+
+    function getDescendingVotes(count) {
+      if (count <= 0) return [];
+      let current = Math.floor(18500 + Math.random() * 19500);
+      const votes = [current];
+      for (let i = 1; i < count; i++) {
+        const reductionPercent = 0.04 + Math.random() * 0.08;
+        current = Math.max(5200, Math.floor(current * (1 - reductionPercent)));
+        votes.push(current);
+      }
+      return votes;
+    }
+
+    function randomizeAllVotesDescending() {
+      const descVotes = getDescendingVotes(items.length);
+      items.forEach((item, index) => {
+        item.votes = descVotes[index];
+        const input = document.getElementById(`input-votes-${index}`);
+        if (input) input.value = item.votes;
+      });
+      updatePreview();
+    }
+
+    function randomizeAllPromos() {
+      items.forEach((item, index) => {
+        item.promo = getRandomPromo(item.name);
+        const input = document.getElementById(`input-promo-${index}`);
+        if (input) input.value = item.promo;
+      });
+      updatePreview();
     }
 
     // Dữ liệu mặc định ban đầu
@@ -756,31 +793,28 @@
         const parser = new DOMParser();
         const doc = parser.parseFromString(rawHTML, "text/html");
         
-        // Tìm element root
-        const root = doc.getElementById("top10-nhacai-widget");
-        if (!root) {
-          throw new Error("Không tìm thấy thẻ div với id='top10-nhacai-widget'");
-        }
+        // Tìm element root (nếu không có thẻ top10-nhacai-widget thì dùng body)
+        const root = doc.getElementById("top10-nhacai-widget") || doc.querySelector(".top10-widget-container") || doc.body;
 
         // 1. Phân tích tiêu đề và mô tả
-        const headerH2 = root.querySelector(".top10-header h2");
+        const headerH2 = root.querySelector(".top10-header h2, h2");
         if (headerH2) {
           const spanText = headerH2.querySelector("span") ? headerH2.querySelector("span").textContent : "";
           if (spanText) {
             document.getElementById("cfg-title").value = spanText;
           } else {
-            let txt = headerH2.textContent.replace("Bảng xếp hạng ", "").trim();
+            let txt = headerH2.textContent.replace(/^Bảng xếp hạng\s*/i, "").trim();
             document.getElementById("cfg-title").value = txt;
           }
         }
         
-        const headerP = root.querySelector(".top10-header p");
+        const headerP = root.querySelector(".top10-header p, .top10-header span, p");
         if (headerP) {
           document.getElementById("cfg-desc").value = headerP.textContent.trim();
         }
 
         // Phân tích màu sắc và cấu hình kích thước từ thẻ style
-        const styleTag = root.querySelector("style");
+        const styleTag = root.querySelector("style") || doc.querySelector("style");
         if (styleTag) {
           const cssText = styleTag.innerHTML;
           
@@ -857,17 +891,20 @@
           }
         }
 
-        // 3. Phân tích danh sách các nhà cái
-        const cardElements = doc.querySelectorAll("#top10-nhacai-widget .top10-item");
+        // 3. Phân tích danh sách các nhà cái (hỗ trợ mọi class thẻ)
+        let cardElements = doc.querySelectorAll("#top10-nhacai-widget .top10-item, .top10-item, .nhacai-card, [class*='top10-item']");
         if (cardElements.length === 0) {
-          throw new Error("Không tìm thấy dòng nhà cái nào (.top10-item)");
+          cardElements = doc.querySelectorAll(".top10-list > div");
+        }
+        if (cardElements.length === 0) {
+          throw new Error("Không tìm thấy các dòng nhà cái trong mã HTML dán vào!");
         }
 
         const parsedItems = [];
         let allLogoUrls = [];
 
         cardElements.forEach((el) => {
-          const imgEl = el.querySelector(".top10-logo-container img");
+          const imgEl = el.querySelector(".top10-logo-container img, img");
           if (imgEl && imgEl.getAttribute("src")) {
             allLogoUrls.push(imgEl.getAttribute("src").trim());
           }
@@ -877,11 +914,9 @@
         let commonBase = "";
         if (allLogoUrls.length > 0) {
           const firstUrl = allLogoUrls[0];
-          // Lấy phần thư mục cha của ảnh đầu tiên làm base ban đầu
           const lastSlashIdx = firstUrl.lastIndexOf("/");
           if (lastSlashIdx !== -1) {
             let potentialBase = firstUrl.substring(0, lastSlashIdx + 1);
-            // Kiểm tra xem các ảnh khác có chung tiền tố này không
             const isCommon = allLogoUrls.every(url => url.startsWith(potentialBase));
             if (isCommon) {
               commonBase = potentialBase;
@@ -893,13 +928,18 @@
           document.getElementById("cfg-logo-base").value = commonBase;
         }
 
-        cardElements.forEach((el) => {
+        // Tạo danh sách lượt bầu chọn (Vote) lớn giảm dần từ Top 1 trở xuống
+        const descVotes = getDescendingVotes(cardElements.length);
+
+        cardElements.forEach((el, index) => {
           // Tên nhà cái
-          const nameEl = el.querySelector(".top10-info h3");
-          const name = nameEl ? nameEl.textContent.trim() : "Nhà cái";
+          const nameEl = el.querySelector(".top10-info h3, h3, h4, .top10-title, strong");
+          let rawName = nameEl ? nameEl.textContent.trim() : "Nhà cái";
+          // Lọc sạch số vị trí nếu có
+          let name = rawName.replace(/^(?:Vị trí\s*#?\d+|Top\s*\d+|#\d+|\d+[\s.-]+)/i, "").trim() || rawName;
           
           // Logo
-          const imgEl = el.querySelector(".top10-logo-container img");
+          const imgEl = el.querySelector(".top10-logo-container img, img");
           let logoUrl = imgEl ? imgEl.getAttribute("src").trim() : "";
           
           // Nếu có commonBase, lọc bỏ phần base để chỉ giữ lại tên file
@@ -907,35 +947,31 @@
             logoUrl = logoUrl.replace(commonBase, "");
           }
           
-          // Rating & Vote
-          const ratingNumEl = el.querySelector(".top10-rating-num");
-          let rating = 4.5;
-          let votes = 1000;
+          // Rating
+          const ratingNumEl = el.querySelector(".top10-rating-num, .rating");
+          let rating = parseFloat((4.5 + Math.random() * 0.5).toFixed(1));
           if (ratingNumEl) {
-            const rawText = ratingNumEl.textContent; // "4.9/5 (9,820 vote)"
+            const rawText = ratingNumEl.textContent;
             const ratingMatch = rawText.match(/^([0-9.]+)\/5/);
             if (ratingMatch) rating = parseFloat(ratingMatch[1]);
-            
-            const votesMatch = rawText.match(/\(([\d.,]+)\s*vote\)/i);
-            if (votesMatch) {
-              votes = parseInt(votesMatch[1].replace(/,/g, ""));
-            }
           }
 
-          // Khuyến mãi
-          const promoEl = el.querySelector(".top10-promo");
-          const promo = promoEl ? promoEl.textContent.trim() : "";
+          // LUÔN LUÔN tự động ngẫu nhiên hóa lượt bầu chọn (Vote) lớn giảm dần
+          const votes = descVotes[index];
+
+          // LUÔN LUÔN tự động ngẫu nhiên hóa câu khuyến mãi chứa tên Brand
+          const promo = getRandomPromo(name);
 
           // Link cược và link review
-          const btnBet = el.querySelector(".top10-btn-bet");
+          const btnBet = el.querySelector(".top10-btn-bet, a[class*='bet'], a[href*='http']");
           const linkBet = btnBet ? btnBet.getAttribute("href") : "#";
           
-          const btnRev = el.querySelector(".top10-btn-rev");
+          const btnRev = el.querySelector(".top10-btn-rev, a[class*='rev'], a[href*='danh-gia']");
           const linkRev = btnRev ? btnRev.getAttribute("href") : "#";
 
           // Tag UY TÍN
-          const badge = el.querySelector(".top10-badge-top");
-          const isHot = !!badge;
+          const badge = el.querySelector(".top10-badge-top, [class*='badge']");
+          const isHot = !!badge || index < 2;
 
           parsedItems.push({
             name,
@@ -954,7 +990,7 @@
         renderRows();
         
         statusEl.style.color = "#10b981";
-        statusEl.textContent = "Khôi phục dữ liệu thành công!";
+        statusEl.textContent = "Khôi phục thành công! Đã tự động tạo vote lớn (giảm dần) và khuyến mãi có tên brand.";
         document.getElementById("import-html-code").value = "";
       } catch (err) {
         statusEl.style.color = "#ef4444";
