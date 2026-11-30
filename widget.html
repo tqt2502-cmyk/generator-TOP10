@@ -1,251 +1,244 @@
 <div id="top10-nhacai-widget" class="top10-widget-container">
   <style>
     #top10-nhacai-widget {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       box-sizing: border-box;
-      max-width: 900px;
-      margin: 20px auto;
-      padding: 15px;
-      background: #f8fafc;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      color: #1e293b;
+      max-width: 1220px;
+      margin: 16px auto;
+      padding: 0 10px;
+      background: transparent;
+      color: #111111;
     }
     #top10-nhacai-widget * {
       box-sizing: border-box;
     }
-    .top10-header {
-      text-align: center;
-      margin-bottom: 25px;
+    #top10-nhacai-widget .top10-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
     }
-    .top10-header h2 {
-      font-size: 24px;
-      font-weight: 800;
-      color: #0f172a;
-      margin: 0 0 8px 0;
-      text-transform: uppercase;
-      letter-spacing: -0.5px;
-    }
-    .top10-header h2 span {
-      background: linear-gradient(135deg, #e11d48, #be123c);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .top10-header p {
-      font-size: 14px;
-      color: #64748b;
-      margin: 0;
-    }
-    .top10-list {
+    #top10-nhacai-widget .top10-col {
       display: flex;
       flex-direction: column;
       gap: 12px;
+      container-type: inline-size;
     }
-    .top10-item {
-      display: grid;
-      grid-template-columns: 50px 100px 1fr 140px 150px;
-      align-items: center;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 12px 16px;
-      transition: all 0.2s ease-in-out;
+    #top10-nhacai-widget .casino-card {
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1px solid #e6e6e6;
+      border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+      transition: all 0.25s ease;
     }
-    .top10-item:hover {
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
-      border-color: #cbd5e1;
+    #top10-nhacai-widget .casino-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
     }
-    .top10-badge-top {
-      position: absolute;
-      top: -1px;
-      left: 15px;
-      background: #e11d48;
-      color: #ffffff;
-      font-size: 8px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 0 0 4px 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .top10-rank {
-      font-size: 20px;
-      font-weight: 800;
-      color: #94a3b8;
+    #top10-nhacai-widget .casino-logo {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .top10-item:nth-child(1) .top10-rank { color: #fbbf24; font-size: 24px; }
-    .top10-item:nth-child(2) .top10-rank { color: #94a3b8; font-size: 22px; }
-    .top10-item:nth-child(3) .top10-rank { color: #b45309; font-size: 20px; }
-    
-    .top10-logo-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-right: 12px;
-    }
-    .top10-logo {
-      font-size: 16px;
-      font-weight: 800;
-      color: #ffffff;
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      padding: 8px 14px;
+    #top10-nhacai-widget .casino-logo img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
       border-radius: 8px;
-      text-transform: uppercase;
-      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-      width: 80px;
-      text-align: center;
-    }
-    .top10-item:nth-child(1) .top10-logo { background: linear-gradient(135deg, #1e3a8a, #0f172a); }
-    .top10-item:nth-child(2) .top10-logo { background: linear-gradient(135deg, #065f46, #0f172a); }
-    .top10-item:nth-child(3) .top10-logo { background: linear-gradient(135deg, #7c2d12, #0f172a); }
-
-    .top10-info h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0 0 4px 0;
-      color: #0f172a;
-    }
-    .top10-rating {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      color: #fbbf24;
-      font-size: 13px;
-    }
-    .top10-rating-num {
-      color: #64748b;
-      font-weight: 600;
-      font-size: 11px;
-      margin-left: 2px;
-    }
-    .top10-promo {
-      font-size: 12px;
-      color: #ef4444;
-      font-weight: 600;
-      line-height: 1.4;
-      border-left: 2px solid #fecaca;
-      padding-left: 10px;
-    }
-    .top10-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: stretch;
-    }
-    .top10-btn {
       display: block;
-      text-align: center;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 0.15s ease-in-out;
     }
-    .top10-btn-bet {
-      background: linear-gradient(135deg, #10b981, #059669);
+    #top10-nhacai-widget .casino-logo-fallback {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      background: #1e293b;
       color: #ffffff;
-      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
     }
-    .top10-btn-bet:hover {
-      background: linear-gradient(135deg, #059669, #047857);
-      transform: translateY(-1px);
+    #top10-nhacai-widget .casino-info {
+      flex: 1 1 120px;
+      min-width: 0;
+      margin-left: 2px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: #777777;
     }
-    .top10-btn-rev {
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid #cbd5e1;
+    #top10-nhacai-widget .casino-info h3 {
+      margin: 0 0 2px 0;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #111111;
     }
-    .top10-btn-rev:hover {
-      background: #e2e8f0;
+    #top10-nhacai-widget .casino-desc {
+      margin: 0;
     }
-
-    /* Responsive */
+    #top10-nhacai-widget .casino-buttons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    #top10-nhacai-widget .casino-buttons a {
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 12.5px;
+      line-height: 1.5;
+      padding: 7px 11px;
+      border-radius: 9px;
+      transition: all 0.2s ease;
+      text-align: center;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    #top10-nhacai-widget .casino-buttons a.btn-register {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff1f1f, #ff4d4d);
+      color: #ffffff;
+      font-weight: 900;
+      border: 2px solid #ff1f1f;
+      box-shadow: 0 10px 22px rgba(255, 31, 31, 0.3);
+      animation: top10PulseReg 2s infinite;
+    }
+    #top10-nhacai-widget .casino-buttons a.btn-register:hover {
+      transform: scale(1.06);
+      box-shadow: 0 12px 30px rgba(255, 31, 31, 0.45);
+    }
+    #top10-nhacai-widget .casino-buttons a.btn-register::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -85%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-20deg);
+    }
+    #top10-nhacai-widget .casino-buttons a.btn-register:hover::before {
+      animation: top10ShineMove 0.7s ease;
+    }
+    #top10-nhacai-widget .casino-buttons a.btn-review {
+      background: #f2f4ff;
+      color: #1f3cff;
+      border: 1px solid #d9e0ff;
+      opacity: 0.85;
+    }
+    #top10-nhacai-widget .casino-buttons a.btn-review:hover {
+      opacity: 1;
+      background: #e9edff;
+    }
+    @keyframes top10PulseReg {
+      0%, 100% { box-shadow: 0 10px 22px rgba(255, 31, 31, 0.25); }
+      50% { box-shadow: 0 12px 32px rgba(255, 31, 31, 0.45); }
+    }
+    @keyframes top10ShineMove {
+      0% { left: -85%; }
+      100% { left: 130%; }
+    }
+    @media (max-width: 991px) {
+      #top10-nhacai-widget .top10-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      #top10-nhacai-widget .casino-logo,
+      #top10-nhacai-widget .casino-logo img,
+      #top10-nhacai-widget .casino-logo-fallback {
+        width: 60px;
+        height: 60px;
+      }
+      #top10-nhacai-widget .casino-info h3 {
+        font-size: 16px;
+      }
+    }
     @media (max-width: 768px) {
-      .top10-item {
-        grid-template-columns: 40px 100px 1fr;
-        grid-template-rows: auto auto;
-        gap: 10px;
-        padding: 16px;
+      #top10-nhacai-widget .casino-card {
+        flex-wrap: wrap;
+        padding: 14px;
       }
-      .top10-promo {
-        grid-column: 1 / -1;
-        border-left: none;
-        border-top: 1px dashed #e2e8f0;
-        padding-left: 0;
-        padding-top: 8px;
-        margin-top: 4px;
+      #top10-nhacai-widget .casino-logo,
+      #top10-nhacai-widget .casino-logo img,
+      #top10-nhacai-widget .casino-logo-fallback {
+        width: 48px;
+        height: 48px;
       }
-      .top10-actions {
-        grid-column: 1 / -1;
-        flex-direction: row;
+      #top10-nhacai-widget .casino-info {
+        margin-left: 4px;
+        font-size: 14.5px;
       }
-      .top10-btn {
+      #top10-nhacai-widget .casino-buttons {
+        width: 100%;
+        margin-top: 6px;
+      }
+      #top10-nhacai-widget .casino-buttons a {
         flex: 1;
+        font-size: 12.5px;
+        padding: 10px 0;
       }
     }
   </style>
 
-  <div class="top10-header">
-    <h2>Bảng xếp hạng <span>Top 10 Nhà Cái Uy Tín</span> Nhất 2026</h2>
-    <p>Cập nhật tự động dựa trên đánh giá người dùng, khuyến mãi và tốc độ rút tiền</p>
-  </div>
-
-  <div class="top10-list" id="top10-list-container">
-    <!-- Items sẽ được sinh tự động bằng JS dưới đây -->
+  <div class="top10-grid">
+    <div class="top10-col" id="top10-col-left"></div>
+    <div class="top10-col" id="top10-col-right"></div>
   </div>
 
   <script>
     (function() {
-      // Dữ liệu Top 10 nhà cái để viết công cụ SEO dễ dàng chỉnh sửa
-      const data = [
-        { name: "W88", rating: 5.0, votes: 12450, promo: "Thưởng 100% chào mừng lên đến 6,150,000 VND", linkBet: "#", linkRev: "#", isHot: true },
-        { name: "M88", rating: 4.9, votes: 9820, promo: "Tặng 188% lần gửi tiền đầu tiên & hoàn trả 0.8%", linkBet: "#", linkRev: "#", isHot: true },
-        { name: "FUN88", rating: 4.8, votes: 8740, promo: "Nhận ngay 150k cược miễn phí khi đăng ký mới", linkBet: "#", linkRev: "#", isHot: false },
-        { name: "FB88", rating: 4.8, votes: 7650, promo: "Thưởng ngay 2 triệu đồng cho thành viên mới", linkBet: "#", linkRev: "#", isHot: false },
-        { name: "188BET", rating: 4.7, votes: 8120, promo: "Cơ hội nhận iPhone 15 Pro Max & Thưởng 100%", linkBet: "#", linkRev: "#", isHot: false },
-        { name: "BK8", rating: 4.7, votes: 6540, promo: "Chào mừng thể thao nhận ngay thưởng 200%", linkBet: "#", linkRev: "#", isHot: false },
-        { name: "Dafabet", rating: 4.6, votes: 5430, promo: "Hoàn trả 100% vé cược đầu tiên tại Thể thao", linkBet: "#", linkRev: "#", isHot: false },
-        { name: "V9BET", rating: 4.5, votes: 4320, promo: "Thưởng gửi tiền lần đầu lên đến 3,000,000 VND", linkBet: "#", linkRev: "#", isHot: false },
-        { name: "KTO", rating: 4.5, votes: 3210, promo: "Cá cược không rủi ro, hoàn tiền 100% cược đầu", linkBet: "#", linkRev: "#", isHot: false },
-        { name: "Fi88", rating: 4.4, votes: 2980, promo: "Tặng 100% tiền gửi lần đầu lên tới 6 triệu đồng", linkBet: "#", linkRev: "#", isHot: false }
+      const leftData = [
+        { name: "Nhà cái Sky88", logo: "https://m.fafa007super.com/wp-content/uploads/2026/07/31h1xTdVytL._SL500_-300x300-1.jpg", short: "SKY88", bg: "#1e3a8a", promo: "Nhà cái sky88 thưởng code 50K khi đăng ký tài khoản", linkBet: "/go/sky88", linkRev: "/go/sky88" },
+        { name: "Nhà cái Lucky88", logo: "https://m.fafa007super.com/wp-content/uploads/2026/07/41EpgF6lp1L-300x300-1.jpg", short: "LUCKY88", bg: "#0f172a", promo: "Nhà cái lucky88 thưởng code 50K khi đăng ký tài khoản", linkBet: "/go/lucky88", linkRev: "/go/lucky88" },
+        { name: "Nhà cái Tx88", logo: "https://m.fafa007super.com/wp-content/uploads/2026/07/Favicon-tx88-Compressify.io_.webp", short: "TX88", bg: "#09090b", promo: "Nhà cái Tx88 thưởng code 50K khi đăng ký tài khoản", linkBet: "/go/tx88", linkRev: "/go/tx88" },
+        { name: "Nhà cái Red88", logo: "https://m.fafa007super.com/wp-content/uploads/2026/07/b8def515-cac7-4937-a3da-0b6a99c09ae8-1879013464-300x300-1.jpg", short: "RED88", bg: "#991b1b", promo: "Nhà cái Red88 thưởng code 50K khi đăng ký tài khoản", linkBet: "/go/red88", linkRev: "/go/red88" },
+        { name: "Nhà cái Da88", logo: "https://m.fafa007super.com/wp-content/uploads/2026/07/a3533764017_5-300x300-1.jpg", short: "DA88", bg: "#0c4a6e", promo: "Nhà cái Da88 thưởng code 50K khi đăng ký tài khoản", linkBet: "/go/da88", linkRev: "/go/da88" }
       ];
 
-      const container = document.getElementById("top10-list-container");
-      container.innerHTML = data.map((item, index) => {
-        const stars = Array(5).fill("★").map((star, i) => {
-          return `<span style="color: ${i < Math.round(item.rating) ? '#fbbf24' : '#cbd5e1'}">★</span>`;
-        }).join("");
+      const rightData = [
+        { name: "Cổng game Sunwin", logo: "https://m.fafa007super.com/wp-content/uploads/2026/11/logo-sunwin.png", short: "SUNWIN", bg: "#b45309", promo: "Cổng game Sunwin thưởng code 50K khi đăng ký tài khoản", linkBet: "/go/sunwin", linkRev: "/go/sunwin" },
+        { name: "Cổng game Go88", logo: "https://m.fafa007super.com/wp-content/uploads/2026/11/logo-go88.png", short: "GO88", bg: "#854d0e", promo: "Cổng game Go88 thưởng code 50K khi đăng ký tài khoản", linkBet: "/go/go88", linkRev: "/go/go88" },
+        { name: "Cổng game b52club", logo: "https://m.fafa007super.com/wp-content/uploads/2026/11/b52-club.jpg", short: "B52", bg: "#14532d", promo: "Cổng game b52club thưởng code 50K khi đăng ký tài khoản", linkBet: "/go/b52club", linkRev: "/go/b52club" },
+        { name: "Cổng game 789club", logo: "https://m.fafa007super.com/wp-content/uploads/2026/11/789-club.jpg", short: "789CLUB", bg: "#4c1d95", promo: "Cổng game 789club thưởng code 50K khi đăng ký tài khoản", linkBet: "/go/789club", linkRev: "/go/789club" },
+        { name: "Cổng game Hitclub", logo: "https://m.fafa007super.com/wp-content/uploads/2026/11/logo-hitclub.png", short: "HITCLUB", bg: "#7c2d12", promo: "Cổng game Hitclub thưởng code 50K khi đăng ký tài khoản", linkBet: "/go/hitclub", linkRev: "/go/hitclub" }
+      ];
 
-        return `
-          <div class="top10-item">
-            ${item.isHot ? '<span class="top10-badge-top">UY TÍN</span>' : ''}
-            <div class="top10-rank">#${index + 1}</div>
-            <div class="top10-logo-container">
-              <div class="top10-logo">${item.name}</div>
+      function renderCards(list) {
+        return list.map(item => `
+          <div class="casino-card">
+            <div class="casino-logo">
+              <img src="${item.logo}" alt="${item.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+              <div class="casino-logo-fallback" style="display:none;background:${item.bg};">${item.short}</div>
             </div>
-            <div class="top10-info">
-              <h3>Nhà cái ${item.name}</h3>
-              <div class="top10-rating">
-                <span class="stars">${stars}</span>
-                <span class="top10-rating-num">${item.rating}/5 (${item.votes.toLocaleString()} vote)</span>
-              </div>
+            <div class="casino-info">
+              <h3>${item.name}</h3>
+              <div class="casino-desc">${item.promo}</div>
             </div>
-            <div class="top10-promo">
-              ${item.promo}
-            </div>
-            <div class="top10-actions">
-              <a href="${item.linkBet}" class="top10-btn top10-btn-bet" target="_blank" rel="nofollow">CƯỢC NGAY</a>
-              <a href="${item.linkRev}" class="top10-btn top10-btn-rev" target="_blank">Đánh Giá</a>
+            <div class="casino-buttons">
+              <a href="${item.linkBet}" class="btn-register" target="_blank" rel="nofollow">Đăng Ký</a>
+              <a href="${item.linkRev}" class="btn-review" target="_blank" rel="nofollow">Xem Review</a>
             </div>
           </div>
-        `;
-      }).join("");
+        `).join("");
+      }
+
+      document.getElementById("top10-col-left").innerHTML = renderCards(leftData);
+      document.getElementById("top10-col-right").innerHTML = renderCards(rightData);
     })();
   </script>
 </div>
-<!-- KẾT THÚC ĐOẠN MÃ NHÚNG TOP 10 NHÀ CÁI UY TÍN -->
+<!-- KẾT THÚC ĐOẠN MÃ NHÚNG WIDGET 2 CỘT -->

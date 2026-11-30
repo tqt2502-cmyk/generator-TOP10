@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trình Tạo Widget Top 10 Nhà Cái Uy Tín - Premium</title>
+  <title>Trình Tạo Widget Top Nhà Cái & Cổng Game - 2 Cột</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,24 +22,29 @@
       --text-muted: #9ca3af;
     }
     
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg-main);
       color: var(--text-main);
       margin: 0;
-      padding: 30px 20px;
+      padding: 18px 16px;
       line-height: 1.5;
     }
 
     .container {
-      max-width: 1400px;
+      max-width: 1840px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 30px;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
     }
     
-    @media (max-width: 1100px) {
+    @media (max-width: 1120px) {
       .container {
         grid-template-columns: 1fr;
       }
@@ -48,48 +53,62 @@
     /* Tiêu đề trang */
     .app-header {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 20px;
       position: relative;
     }
     .app-header h2 {
       margin: 0;
       font-weight: 800;
-      font-size: 32px;
-      letter-spacing: -1px;
-      background: linear-gradient(135deg, #a5b4fc, #6366f1, #4f46e5);
+      font-size: 24px;
+      letter-spacing: -0.6px;
+      background: linear-gradient(135deg, #fca5a5, #ef4444, #818cf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .app-header p {
-      margin: 8px 0 0 0;
+      margin: 5px 0 0 0;
       color: var(--text-muted);
-      font-size: 15px;
+      font-size: 13.5px;
     }
 
     /* Các panel chính */
     .panel {
       background: var(--bg-panel);
-      border-radius: 20px;
+      border-radius: 16px;
       border: 1px solid var(--border-color);
-      padding: 30px;
+      padding: 20px;
       box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .panel-sticky {
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+    }
+
+    @media (max-width: 1120px) {
+      .panel-sticky {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+      }
     }
     
     .panel-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       margin-top: 0;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--border-color);
-      padding-bottom: 14px;
+      padding-bottom: 12px;
     }
     
-    .panel-title span {
+    .panel-title span.badge-pill {
       background: rgba(99, 102, 241, 0.15);
       color: var(--primary);
       padding: 4px 10px;
@@ -102,33 +121,39 @@
 
     /* Form Fields */
     .form-group {
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
     
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
     }
     
     label {
       display: block;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: #cbd5e1;
       letter-spacing: 0.2px;
     }
     
     input[type="text"], input[type="number"], select, textarea {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
       background-color: rgba(15, 23, 42, 0.6);
       color: #ffffff;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       transition: all 0.2s ease;
     }
     
@@ -139,127 +164,243 @@
       background-color: rgba(15, 23, 42, 0.9);
     }
 
+    /* Toggle Options Grid */
+    .toggles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .toggles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .toggle-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--bg-card);
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      user-select: none;
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      transition: border-color 0.2s ease;
+    }
+    .toggle-card:hover {
+      border-color: rgba(99, 102, 241, 0.45);
+    }
+    .toggle-card input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
     /* Color Pickers Grid */
     .color-pickers-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
       background: rgba(15, 23, 42, 0.4);
-      padding: 16px;
+      padding: 14px;
       border-radius: 14px;
       border: 1px solid var(--border-color);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     
     .color-picker-item {
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: space-between;
       background: var(--bg-card);
-      padding: 12px 8px;
+      padding: 10px 8px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.05);
-      gap: 8px;
-      position: relative;
+      gap: 6px;
     }
     
     .color-picker-item input[type="color"] {
       border: none;
       width: 100%;
-      height: 38px;
-      border-radius: 8px;
+      height: 32px;
+      border-radius: 6px;
       cursor: pointer;
       background: none;
       padding: 0;
     }
     
     .color-picker-item span {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Tabs chuyển Cột 1 / Cột 2 */
+    .column-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .col-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .col-tab-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .col-tab-btn.active {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+    }
+
+    .col-count-badge {
+      background: rgba(0, 0, 0, 0.28);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
     }
 
     /* Danh sách nhà cái dạng Card */
     .nhacai-card {
-      background: rgba(31, 41, 55, 0.5);
+      background: rgba(31, 41, 55, 0.55);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
       position: relative;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
     
     .nhacai-card:hover {
-      border-color: rgba(99, 102, 241, 0.4);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      border-color: rgba(99, 102, 241, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
     }
     
     .nhacai-card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      padding-bottom: 12px;
+      padding-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     
     .nhacai-badge-num {
       font-weight: 800;
-      font-size: 13.5px;
+      font-size: 12.5px;
       color: #38bdf8;
-      background: rgba(56, 189, 248, 0.1);
+      background: rgba(56, 189, 248, 0.12);
       padding: 4px 10px;
       border-radius: 6px;
+    }
+
+    .card-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: rgba(148, 163, 184, 0.15);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-mini:hover:not(:disabled) {
+      background: rgba(99, 102, 241, 0.25);
+      color: #ffffff;
+      border-color: rgba(99, 102, 241, 0.5);
+    }
+    .btn-mini:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
     }
     
     .nhacai-inputs-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    
-    @media (max-width: 600px) {
-      .nhacai-inputs-grid {
-        grid-template-columns: 1fr;
-      }
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
     /* Buttons */
     .btn-delete {
       background: rgba(239, 68, 68, 0.15);
       color: #ef4444;
-      border: 1px solid rgba(239, 68, 68, 0.2);
-      padding: 6px 12px;
-      font-size: 11.5px;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      padding: 4px 10px;
+      font-size: 11px;
       font-weight: 700;
-      border-radius: 8px;
+      border-radius: 6px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
     .btn-delete:hover {
       background: #ef4444;
       color: white;
-      transform: translateY(-1px);
     }
     
     .btn-add {
       background: rgba(16, 185, 129, 0.1);
       color: #10b981;
-      border: 2px dashed rgba(16, 185, 129, 0.3);
+      border: 2px dashed rgba(16, 185, 129, 0.35);
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
-      margin-top: 10px;
-      margin-bottom: 24px;
+      margin-top: 6px;
+      margin-bottom: 22px;
       transition: all 0.2s ease;
     }
     .btn-add:hover {
-      background: rgba(16, 185, 129, 0.15);
+      background: rgba(16, 185, 129, 0.18);
       border-color: #10b981;
     }
     
@@ -268,10 +409,10 @@
       color: white;
       border: none;
       width: 100%;
-      padding: 16px;
+      padding: 15px;
       border-radius: 12px;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -287,13 +428,13 @@
       background: #334155;
       color: #ffffff;
       border: 1px solid #475569;
-      padding: 10px 20px;
-      border-radius: 10px;
-      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
-      margin-top: 10px;
+      margin-top: 8px;
     }
     .btn-import:hover {
       background: #475569;
@@ -302,39 +443,55 @@
 
     /* Trực quan Xem Trước */
     .preview-box {
-      background: #e2e8f0;
-      padding: 20px;
-      border-radius: 16px;
-      min-height: 250px;
-      margin-bottom: 24px;
-      border: 4px solid var(--border-color);
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+      background: #ffffff;
+      padding: 16px 14px;
+      border-radius: 14px;
+      min-height: 240px;
+      margin-bottom: 20px;
+      border: 2px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .preview-zoom-stage {
+      width: 100%;
+    }
+
+    @media (min-width: 1121px) and (max-width: 1360px) {
+      .preview-zoom-stage {
+        zoom: 0.72;
+      }
+    }
+
+    @media (min-width: 1361px) and (max-width: 1580px) {
+      .preview-zoom-stage {
+        zoom: 0.84;
+      }
     }
     
     .code-output {
       width: 100%;
-      height: 180px;
-      background: rgba(15, 23, 42, 0.8);
+      height: 160px;
+      background: rgba(15, 23, 42, 0.85);
       color: #34d399;
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 16px;
+      padding: 12px;
       font-family: 'Fira Code', monospace;
       font-size: 11px;
-      line-height: 1.6;
-      resize: none;
+      line-height: 1.55;
+      resize: vertical;
     }
 
     /* Checkbox tùy biến */
     .checkbox-container {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 8px;
+      margin-top: 10px;
     }
     .checkbox-container input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       accent-color: var(--primary);
       cursor: pointer;
     }
@@ -396,10 +553,10 @@
       background: rgba(56, 189, 248, 0.15);
       color: #38bdf8;
       border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 12px;
+      padding: 11px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
       cursor: pointer;
       transition: all 0.2s ease;
       text-align: center;
@@ -426,6 +583,12 @@
       background: rgba(16, 185, 129, 0.3);
     }
 
+    .extra-fields-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(-5px); }
       to { opacity: 1; transform: translateY(0); }
@@ -435,8 +598,8 @@
 <body>
 
   <div class="app-header">
-    <h2>TRÌNH TẠO MÃ WIDGET TOP 10 NHÀ CÁI</h2>
-    <p>Nhập ngược mã HTML cũ để chỉnh sửa nhanh hoặc thiết kế bảng xếp hạng mới hoàn toàn</p>
+    <h2>TRÌNH TẠO WIDGET TOP NHÀ CÁI & CỔNG GAME (2 CỘT)</h2>
+    <p>Thiết kế chuẩn giao diện 2 cột hiện đại, hỗ trợ nhập ngược mã HTML cũ để chỉnh sửa nhanh</p>
   </div>
 
   <div class="container">
@@ -446,105 +609,161 @@
       <!-- KHU VỰC IMPORT MÃ CŨ -->
       <div class="panel-title">
         Nhập Mã HTML Đã Có
-        <span style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">Khôi Phục</span>
+        <span class="badge-pill" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">Khôi Phục</span>
       </div>
       <div class="form-group">
-        <label>Dán đoạn mã widget HTML cần chỉnh sửa vào đây</label>
-        <textarea id="import-html-code" placeholder="Dán đoạn mã nhúng <div id=&quot;top10-nhacai-widget&quot;>... vào đây rồi bấm nút phía dưới" style="height: 100px; font-family: monospace; font-size: 11px;"></textarea>
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <button class="btn-import" onclick="importOldWidgetHTML()">Import & Sửa đoạn mã này</button>
+        <label>Dán đoạn mã widget HTML (mẫu mới 2 cột hoặc mẫu cũ) vào đây</label>
+        <textarea id="import-html-code" placeholder="Dán đoạn mã nhúng <div id=&quot;top10-nhacai-widget&quot;>... hoặc <div class=&quot;row&quot;>... vào đây" style="height: 85px; font-family: monospace; font-size: 11px;"></textarea>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <button class="btn-import" onclick="importOldWidgetHTML()">Import & Khôi phục dữ liệu</button>
           <span id="import-status-msg" class="status-msg"></span>
         </div>
       </div>
 
-      <div class="panel-title" style="margin-top: 30px;">
-        Cấu Hình Chung
-        <span>CƠ BẢN</span>
+      <div class="panel-title" style="margin-top: 26px;">
+        Cấu Hình Giao Diện & Tùy Chọn
+        <span class="badge-pill">CƠ BẢN</span>
       </div>
-      
-      <div class="form-group">
-        <label>Tiêu đề bảng xếp hạng</label>
-        <input type="text" id="cfg-title" value="Bảng xếp hạng Top 10 Nhà Cái Uy Tín Nhất 2026">
+
+      <label>Bật / tắt các thành phần bổ sung (Mặc định ẩn giống 100% trang mẫu)</label>
+      <div class="toggles-grid">
+        <label class="toggle-card">
+          <input type="checkbox" id="cfg-show-header">
+          <span>Hiện Tiêu đề chung</span>
+        </label>
+        <label class="toggle-card">
+          <input type="checkbox" id="cfg-show-rating">
+          <span>Hiện Điểm sao & Vote</span>
+        </label>
+        <label class="toggle-card">
+          <input type="checkbox" id="cfg-show-rank">
+          <span>Hiện Thứ hạng (#1, #2)</span>
+        </label>
+        <label class="toggle-card">
+          <input type="checkbox" id="cfg-show-badge">
+          <span>Hiện Badge "UY TÍN"</span>
+        </label>
       </div>
-      
-      <div class="form-group">
-        <label>Mô tả ngắn</label>
-        <input type="text" id="cfg-desc" value="Cập nhật tự động dựa trên đánh giá người dùng, khuyến mãi và tốc độ rút tiền">
+
+      <div id="header-config-fields" style="display: none; background: rgba(15, 23, 42, 0.45); padding: 14px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 16px;">
+        <div class="form-group">
+          <label>Tiêu đề bảng xếp hạng</label>
+          <input type="text" id="cfg-title" value="Top Nhà Cái & Cổng Game Uy Tín Nhất 2026">
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label>Mô tả ngắn bên dưới tiêu đề</label>
+          <input type="text" id="cfg-desc" value="Cập nhật tự động dựa trên đánh giá người dùng, khuyến mãi và tốc độ nạp rút">
+        </div>
       </div>
-      
-      <div class="form-group">
-        <label>Chiều rộng tối đa của Widget (px)</label>
-        <input type="number" id="cfg-max-width" value="900" min="300" max="2000">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Chiều rộng tối đa (px)</label>
+          <input type="number" id="cfg-max-width" value="1220" min="320" max="2000">
+        </div>
+        <div class="form-group">
+          <label>Bố cục hiển thị trên Desktop</label>
+          <select id="cfg-columns">
+            <option value="2" selected>2 Cột (Trái: Nhà cái / Phải: Cổng game)</option>
+            <option value="1">1 Cột dọc nối tiếp</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Chữ nút chính (CTA 1)</label>
+          <input type="text" id="cfg-btn-bet-label" value="Đăng Ký">
+        </div>
+        <div class="form-group">
+          <label>Chữ nút phụ (CTA 2)</label>
+          <input type="text" id="cfg-btn-rev-label" value="Xem Review">
+        </div>
       </div>
       
       <div class="form-group">
         <label>Đường dẫn thư mục chứa Logo mặc định (Logo Base URL)</label>
-        <input type="text" id="cfg-logo-base" value="https://aiada.in/wp-content/uploads/2026/06/" placeholder="Ví dụ: https://tenmien.com/wp-content/uploads/2026/06/">
+        <input type="text" id="cfg-logo-base" value="https://m.fafa007super.com/wp-content/uploads/" placeholder="Ví dụ: https://tenmien.com/wp-content/uploads/">
       </div>
 
-      <label style="margin-top: 24px;">Tùy chỉnh màu sắc hiển thị</label>
+      <label style="margin-top: 18px;">Tùy chỉnh màu sắc hiển thị</label>
       <div class="color-pickers-grid">
         <div class="color-picker-item">
-          <input type="color" id="cfg-color-btn" value="#10b981">
-          <span>Nút Cược</span>
+          <input type="color" id="cfg-color-btn" value="#ff1f1f">
+          <span>Nút Đăng Ký</span>
         </div>
         <div class="color-picker-item">
-          <input type="color" id="cfg-color-text" value="#e11d48">
-          <span>Chữ Tiêu Đề</span>
+          <input type="color" id="cfg-color-btn-text" value="#ffffff">
+          <span>Chữ Đăng Ký</span>
         </div>
-        <div class="color-picker-item" style="display: flex; flex-direction: column; justify-content: space-between;">
-          <input type="color" id="cfg-color-bg" value="#f8fafc">
-          <span>Nền Widget</span>
-          <label style="margin: 4px 0 0 0; font-size: 10px; display: flex; align-items: center; gap: 4px; color: var(--text-muted); cursor: pointer;">
-            <input type="checkbox" id="cfg-color-bg-trans"> Trong suốt
-          </label>
+        <div class="color-picker-item">
+          <input type="color" id="cfg-color-rev-bg" value="#f2f4ff">
+          <span>Nền Nút Review</span>
         </div>
-        <div class="color-picker-item" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div class="color-picker-item">
+          <input type="color" id="cfg-color-rev-text" value="#1f3cff">
+          <span>Chữ Nút Review</span>
+        </div>
+        <div class="color-picker-item">
           <input type="color" id="cfg-color-card-bg" value="#ffffff">
-          <span>Nền Dòng</span>
-          <label style="margin: 4px 0 0 0; font-size: 10px; display: flex; align-items: center; gap: 4px; color: var(--text-muted); cursor: pointer;">
+          <span>Nền Thẻ Card</span>
+          <label style="margin: 2px 0 0 0; font-size: 10px; display: flex; align-items: center; gap: 4px; color: var(--text-muted); cursor: pointer;">
             <input type="checkbox" id="cfg-color-card-bg-trans"> Trong suốt
           </label>
         </div>
-        <div class="color-picker-item" style="display: flex; flex-direction: column; justify-content: space-between;">
-          <input type="color" id="cfg-color-border" value="#e2e8f0">
-          <span>Màu Viền Khung</span>
-          <label style="margin: 4px 0 0 0; font-size: 10px; display: flex; align-items: center; gap: 4px; color: var(--text-muted); cursor: pointer;">
+        <div class="color-picker-item">
+          <input type="color" id="cfg-color-border" value="#e6e6e6">
+          <span>Viền Thẻ Card</span>
+          <label style="margin: 2px 0 0 0; font-size: 10px; display: flex; align-items: center; gap: 4px; color: var(--text-muted); cursor: pointer;">
             <input type="checkbox" id="cfg-color-border-trans"> Trong suốt
           </label>
         </div>
         <div class="color-picker-item">
-          <input type="color" id="cfg-color-text-main" value="#1e293b">
-          <span>Màu Chữ Chính</span>
+          <input type="color" id="cfg-color-bg" value="#ffffff">
+          <span>Nền Tổng Widget</span>
+          <label style="margin: 2px 0 0 0; font-size: 10px; display: flex; align-items: center; gap: 4px; color: var(--text-muted); cursor: pointer;">
+            <input type="checkbox" id="cfg-color-bg-trans" checked> Trong suốt
+          </label>
         </div>
         <div class="color-picker-item">
-          <input type="color" id="cfg-color-text-muted" value="#64748b">
-          <span>Màu Chữ Phụ</span>
+          <input type="color" id="cfg-color-text-main" value="#111111">
+          <span>Màu Tên H3</span>
         </div>
         <div class="color-picker-item">
-          <input type="color" id="cfg-color-btn-text" value="#ffffff">
-          <span>Chữ Nút Cược</span>
+          <input type="color" id="cfg-color-text-muted" value="#777777">
+          <span>Màu Mô Tả</span>
         </div>
         <div class="color-picker-item">
-          <input type="color" id="cfg-color-rev-text" value="#1e293b">
-          <span>Chữ Nút Review</span>
+          <input type="color" id="cfg-color-text" value="#ff1f1f">
+          <span>Nhấn Tiêu Đề</span>
         </div>
       </div>
 
-      <div class="panel-title" style="margin-top: 35px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+      <!-- QUẢN LÝ DỮ LIỆU 2 CỘT -->
+      <div class="panel-title" style="margin-top: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
         <div>
-          Danh Sách Nhà Cái
-          <span style="background: rgba(16, 185, 129, 0.15); color: #10b981; margin-left: 6px;">Dữ Liệu</span>
+          Danh Sách Dữ Liệu 2 Cột
+          <span class="badge-pill" style="background: rgba(16, 185, 129, 0.15); color: #10b981; margin-left: 6px;">Dữ Liệu</span>
         </div>
         <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-          <button type="button" class="btn-import" style="margin: 0; padding: 5px 10px; font-size: 11px;" onclick="randomizeAllVotesDescending()" title="Random lại toàn bộ vote giảm dần từ trên xuống dưới">Random Vote (Cao → Thấp)</button>
-          <button type="button" class="btn-import" style="margin: 0; padding: 5px 10px; font-size: 11px;" onclick="randomizeAllPromos()" title="Random lại toàn bộ khuyến mãi">Random Promo</button>
+          <button type="button" class="btn-import" style="margin: 0; padding: 5px 10px; font-size: 11px;" onclick="randomizeAllPromos()" title="Random câu khuyến mãi cho cột đang chọn">Random Promo (Cột này)</button>
+          <button type="button" class="btn-import" style="margin: 0; padding: 5px 10px; font-size: 11px;" onclick="randomizeAllVotesDescending()" title="Random lượt vote giảm dần">Random Vote</button>
         </div>
+      </div>
+
+      <div class="column-tabs">
+        <button type="button" class="col-tab-btn active" id="col-tab-left" onclick="switchColumnTab('left')">
+          Cột Trái: Nhà Cái <span class="col-count-badge" id="count-left">0</span>
+        </button>
+        <button type="button" class="col-tab-btn" id="col-tab-right" onclick="switchColumnTab('right')">
+          Cột Phải: Cổng Game <span class="col-count-badge" id="count-right">0</span>
+        </button>
       </div>
       
       <div id="nhacai-list"></div>
       
-      <button class="btn-add" onclick="addNewRow()">+ Thêm Nhà Cái Mới</button>
+      <button class="btn-add" id="btn-add-row" onclick="addNewRow()">+ Thêm Mục Mới Vào Cột Trái (Nhà Cái)</button>
+
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <button class="btn-action-generate" onclick="copyCode('full')">Copy Mã Nhúng Gộp (HTML + CSS)</button>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
@@ -556,16 +775,18 @@
     </div>
 
     <!-- PREVIEW BÊN PHẢI -->
-    <div class="panel" style="position: sticky; top: 30px; align-self: start;">
+    <div class="panel panel-sticky">
       <div class="panel-title">
-        Xem Trước Trực Quan
-        <span style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">Live</span>
+        Xem Trước Trực Quan (Giao Diện Thật)
+        <span class="badge-pill" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">Live Preview</span>
       </div>
-      <div class="preview-box" id="widget-preview-area"></div>
+      <div class="preview-box">
+        <div class="preview-zoom-stage" id="widget-preview-area"></div>
+      </div>
       
-      <div class="panel-title" style="margin-top: 30px;">
+      <div class="panel-title" style="margin-top: 28px;">
         Mã Tự Động Sinh
-        <span style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">Code</span>
+        <span class="badge-pill" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">Code</span>
       </div>
       
       <div class="code-tabs">
@@ -581,44 +802,30 @@
   </div>
 
   <script>
-    // Ngân hàng 30 câu khuyến mãi thu hút, đa dạng chủ đề (Có chứa {brand})
+    // Ngân hàng câu khuyến mãi đa dạng, tự động gắn tên thương hiệu {brand}
     const promoPool = [
+      "{brand} thưởng code 50K khi đăng ký tài khoản",
+      "{brand} tặng ngay code tân thủ 100K trải nghiệm miễn phí",
       "{brand} thưởng ngay 100% nạp lần đầu lên đến 5,000,000 VND",
+      "Đăng ký {brand} nhận ngay code khởi nghiệp 68K không cần nạp",
       "Hoàn trả thể thao không giới hạn lên đến 1.5% mỗi ngày tại {brand}",
-      "Tặng ngay 150k tiền cược miễn phí khi xác minh tài khoản {brand}",
+      "Tải app {brand} nhận ngay code trải nghiệm 99K miễn phí",
+      "Tặng ngay 150K tiền cược miễn phí khi xác minh tài khoản {brand}",
       "Bảo hiểm cược thua thể thao lên đến 10% hàng tuần cùng {brand}",
-      "Tải app {brand} nhận ngay code trải nghiệm 99k miễn phí",
       "Thưởng gửi tiền giờ vàng tại {brand} nhận thêm 10% giá trị nạp",
-      "Chào mừng slot game {brand} tặng thưởng lên đến 150%",
-      "Cơ hội trúng siêu xe & iPhone 15 Pro Max mỗi tháng tại {brand}",
-      "Thưởng nạp lại hàng tuần lên đến 2,000,000 VND từ {brand}",
-      "Đăng ký {brand} hôm nay, nhận vòng quay may mắn miễn phí",
+      "Chào mừng nổ hũ & game bài {brand} tặng thưởng lên đến 150%",
       "Siêu hoàn trả Slot & Bắn cá lên tới 2% không giới hạn ở {brand}",
       "Thưởng sinh nhật thành viên VIP {brand} lên đến 8,888,000 VND",
-      "Cá cược Esport {brand} hoàn trả vé cược đầu tiên 100%",
-      "Khuyến mãi độc quyền {brand}: Gửi tiền liền tay nhận ngay 100k",
-      "Vé cược may mắn {brand} - Nhận thưởng nhân đôi lên tới 10 Triệu",
-      "Giới thiệu bạn bè tham gia {brand} nhận ngay hoa hồng 500k",
-      "Thưởng nạp lần hai siêu hấp dẫn lên tới 50% tại {brand}",
-      "Độc quyền sảnh Casino {brand}: Hoàn trả mỗi ngày 1.2%",
-      "Bảo hiểm cược xiên {brand} thua 1 chân hoàn tiền 100%",
-      "Thử thách thể thao {brand} - Đạt chuỗi thắng nhận 5 Triệu VND",
-      "Chào mừng Live Casino {brand} nhận ngay quà tặng 2,000,000 VND",
-      "Hoàn trả VIP độc quyền hàng tuần tại {brand} lên đến 2.5%",
-      "Tích lũy doanh thu tuần tại {brand} nhận thưởng tri ân cực lớn",
-      "Nạp tiền {brand} qua ví điện tử nhận ngay ưu đãi thêm 2%",
-      "Cược càng nhiều tại {brand}, thưởng càng lớn - Quà tặng bất ngờ",
-      "Lễ hội nạp tiền {brand} - Đua top nạp nhận vàng 9999",
-      "Hoàn trả cược xiên thể thao không giới hạn hàng ngày tại {brand}",
-      "Đăng ký tài khoản VIP {brand} nhận ngay gói bảo hiểm 20 Triệu",
-      "Khuyến mãi nạp đầu bắn cá {brand} nhận ngay 3,888,000 VND",
-      "Thưởng chào mừng game bài 3D {brand} nhận ngay 100% thẻ nạp"
+      "Khuyến mãi độc quyền {brand}: Gửi tiền liền tay nhận ngay 100K",
+      "Giới thiệu bạn bè tham gia {brand} nhận ngay hoa hồng 500K",
+      "Độc quyền sảnh Live Casino {brand}: Hoàn trả mỗi ngày 1.2%",
+      "Nạp tiền {brand} qua ngân hàng & ví điện tử tặng thêm 5% giá trị"
     ];
 
-    function getRandomPromo(brandName = "") {
+    function getRandomPromo(brandTitle = "") {
       const template = promoPool[Math.floor(Math.random() * promoPool.length)];
-      const name = (brandName && String(brandName).trim()) ? String(brandName).trim() : "Nhà Cái";
-      return template.replace(/\{brand\}/g, name);
+      const cleanName = (brandTitle && String(brandTitle).trim()) ? String(brandTitle).trim() : "Nhà cái";
+      return template.replace(/\{brand\}/g, cleanName);
     }
 
     function getRandomVotes() {
@@ -637,89 +844,138 @@
       return votes;
     }
 
-    function randomizeAllVotesDescending() {
-      const descVotes = getDescendingVotes(items.length);
-      items.forEach((item, index) => {
-        item.votes = descVotes[index];
-        const input = document.getElementById(`input-votes-${index}`);
-        if (input) input.value = item.votes;
-      });
-      updatePreview();
+    function getBrandBadgeText(title = "") {
+      return String(title)
+        .replace(/^(?:Nhà cái|Cổng game|Trang)\s+/i, "")
+        .trim()
+        .slice(0, 8)
+        .toUpperCase() || "LOGO";
     }
 
-    function randomizeAllPromos() {
-      items.forEach((item, index) => {
-        item.promo = getRandomPromo(item.name);
-        const input = document.getElementById(`input-promo-${index}`);
-        if (input) input.value = item.promo;
-      });
-      updatePreview();
+    function escapeHtmlAttr(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
 
-    // Dữ liệu mặc định ban đầu
-    let items = [
-      { name: "W88", rating: 5, votes: 12450, promo: "W88 thưởng ngay 100% nạp lần đầu lên đến 6,150,000 VND", logoUrl: "LOGO_W88.webp", linkBet: "#", linkRev: "/danh-gia-w88", isHot: true },
-      { name: "M88", rating: 4.9, votes: 9820, promo: "M88 tặng 188% lần gửi tiền đầu tiên & hoàn trả 0.8%", logoUrl: "LOGO_M88.webp", linkBet: "#", linkRev: "/danh-gia-m88", isHot: true },
-      { name: "FUN88", rating: 4.8, votes: 8740, promo: "Tặng ngay 150k tiền cược miễn phí khi xác minh tài khoản FUN88", logoUrl: "LOGO_FUN88.webp", linkBet: "#", linkRev: "/danh-gia-fun88", isHot: false }
-    ];
+    // Dữ liệu mặc định chia làm 2 cột giống hệt m.fafa007super.com
+    let columnsData = {
+      left: [
+        { name: "Nhà cái Sky88", rating: 5.0, votes: 28450, promo: "Nhà cái sky88 thưởng code 50K khi đăng ký tài khoản", logoUrl: "2026/07/31h1xTdVytL._SL500_-300x300-1.jpg", bgLogo: "#1e3a8a", linkBet: "/go/sky88", linkRev: "/go/sky88", isHot: true },
+        { name: "Nhà cái Lucky88", rating: 4.9, votes: 25120, promo: "Nhà cái lucky88 thưởng code 50K khi đăng ký tài khoản", logoUrl: "2026/07/41EpgF6lp1L-300x300-1.jpg", bgLogo: "#0f172a", linkBet: "/go/lucky88", linkRev: "/go/lucky88", isHot: true },
+        { name: "Nhà cái Tx88", rating: 4.9, votes: 22890, promo: "Nhà cái Tx88 thưởng code 50K khi đăng ký tài khoản", logoUrl: "2026/07/Favicon-tx88-Compressify.io_.webp", bgLogo: "#09090b", linkBet: "/go/tx88", linkRev: "/go/tx88", isHot: false },
+        { name: "Nhà cái Red88", rating: 4.8, votes: 19640, promo: "Nhà cái Red88 thưởng code 50K khi đăng ký tài khoản", logoUrl: "2026/07/b8def515-cac7-4937-a3da-0b6a99c09ae8-1879013464-300x300-1.jpg", bgLogo: "#991b1b", linkBet: "/go/red88", linkRev: "/go/red88", isHot: false },
+        { name: "Nhà cái Da88", rating: 4.8, votes: 17400, promo: "Nhà cái Da88 thưởng code 50K khi đăng ký tài khoản", logoUrl: "2026/07/a3533764017_5-300x300-1.jpg", bgLogo: "#0c4a6e", linkBet: "/go/da88", linkRev: "/go/da88", isHot: false }
+      ],
+      right: [
+        { name: "Cổng game Sunwin", rating: 5.0, votes: 29100, promo: "Cổng game Sunwin thưởng code 50K khi đăng ký tài khoản", logoUrl: "2026/11/logo-sunwin.png", bgLogo: "#b45309", linkBet: "/go/sunwin", linkRev: "/go/sunwin", isHot: true },
+        { name: "Cổng game Go88", rating: 4.9, votes: 26800, promo: "Cổng game Go88 thưởng code 50K khi đăng ký tài khoản", logoUrl: "2026/11/logo-go88.png", bgLogo: "#854d0e", linkBet: "/go/go88", linkRev: "/go/go88", isHot: true },
+        { name: "Cổng game b52club", rating: 4.8, votes: 23450, promo: "Cổng game b52club thưởng code 50K khi đăng ký tài khoản", logoUrl: "2026/11/b52-club.jpg", bgLogo: "#14532d", linkBet: "/go/b52club", linkRev: "/go/b52club", isHot: false },
+        { name: "Cổng game 789club", rating: 4.8, votes: 21300, promo: "Cổng game 789club thưởng code 50K khi đăng ký tài khoản", logoUrl: "2026/11/789-club.jpg", bgLogo: "#4c1d95", linkBet: "/go/789club", linkRev: "/go/789club", isHot: false },
+        { name: "Cổng game Hitclub", rating: 4.7, votes: 18900, promo: "Cổng game Hitclub thưởng code 50K khi đăng ký tài khoản", logoUrl: "2026/11/logo-hitclub.png", bgLogo: "#7c2d12", linkBet: "/go/hitclub", linkRev: "/go/hitclub", isHot: false }
+      ]
+    };
+
+    let activeColumn = 'left';
+    let activeTab = 'full';
+
+    function getCurrentList() {
+      return columnsData[activeColumn];
+    }
+
+    function updateColumnBadges() {
+      document.getElementById("count-left").textContent = columnsData.left.length;
+      document.getElementById("count-right").textContent = columnsData.right.length;
+      const addBtn = document.getElementById("btn-add-row");
+      if (addBtn) {
+        addBtn.textContent = activeColumn === 'left'
+          ? "+ Thêm Nhà Cái Mới Vào Cột Trái"
+          : "+ Thêm Cổng Game Mới Vào Cột Phải";
+      }
+    }
+
+    function switchColumnTab(col) {
+      activeColumn = col;
+      document.getElementById("col-tab-left").classList.toggle("active", col === 'left');
+      document.getElementById("col-tab-right").classList.toggle("active", col === 'right');
+      updateColumnBadges();
+      renderRows();
+    }
 
     function renderRows() {
       const container = document.getElementById("nhacai-list");
       container.innerHTML = "";
-      items.forEach((item, index) => {
+      const list = getCurrentList();
+      const showRatingCfg = document.getElementById("cfg-show-rating").checked;
+      const showBadgeCfg = document.getElementById("cfg-show-badge").checked;
+      const showExtra = showRatingCfg || showBadgeCfg;
+
+      updateColumnBadges();
+
+      list.forEach((item, index) => {
         const card = document.createElement("div");
         card.className = "nhacai-card";
         card.innerHTML = `
           <div class="nhacai-card-header">
-            <span class="nhacai-badge-num">Vị trí #${index + 1} - ${item.name || 'Chưa đặt tên'}</span>
-            <button class="btn-delete" onclick="deleteRow(${index})">Gỡ bỏ</button>
-          </div>
-          
-          <div class="nhacai-inputs-grid">
-            <div>
-              <label>Tên nhà cái</label>
-              <input type="text" value="${item.name}" oninput="updateField(${index}, 'name', this.value)">
-            </div>
-            <div>
-              <label>Điểm sao (1-5)</label>
-              <input type="number" step="0.1" min="1" max="5" value="${item.rating}" oninput="updateField(${index}, 'rating', parseFloat(this.value))">
-            </div>
-            <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <label style="margin: 0;">Số lượt bầu chọn</label>
-                <button type="button" class="btn-delete" style="background: rgba(99, 102, 241, 0.15); color: #818cf8; border-color: rgba(99, 102, 241, 0.2); padding: 2px 6px; font-size: 10px;" onclick="randomizeRowVotes(${index})">Random</button>
-              </div>
-              <input type="number" id="input-votes-${index}" value="${item.votes}" oninput="updateField(${index}, 'votes', parseInt(this.value))">
+            <span class="nhacai-badge-num">#${index + 1} (${activeColumn === 'left' ? 'Cột Trái' : 'Cột Phải'}) - ${escapeHtmlAttr(item.name || 'Chưa đặt tên')}</span>
+            <div class="card-header-actions">
+              <button type="button" class="btn-mini" onclick="moveRow(${index}, -1)" ${index === 0 ? 'disabled' : ''} title="Đưa lên">↑</button>
+              <button type="button" class="btn-mini" onclick="moveRow(${index}, 1)" ${index === list.length - 1 ? 'disabled' : ''} title="Đưa xuống">↓</button>
+              <button type="button" class="btn-mini" onclick="moveRowToOtherColumn(${index})" title="Chuyển sang cột bên kia">⇄ Đổi cột</button>
+              <button type="button" class="btn-delete" onclick="deleteRow(${index})">Xóa</button>
             </div>
           </div>
           
-          <div class="form-group">
-            <label>Đường dẫn Logo (Ảnh online)</label>
-            <input type="text" placeholder="https://..." value="${item.logoUrl}" oninput="updateField(${index}, 'logoUrl', this.value)">
+          <div class="form-row" style="margin-bottom: 12px;">
+            <div>
+              <label>Tiêu đề hiển thị (H3)</label>
+              <input type="text" value="${escapeHtmlAttr(item.name)}" oninput="updateField(${index}, 'name', this.value)">
+            </div>
+            <div>
+              <label>Đường dẫn Logo (Ảnh vuông 70x70)</label>
+              <input type="text" placeholder="https://... hoặc để trống dùng chữ" value="${escapeHtmlAttr(item.logoUrl)}" oninput="updateField(${index}, 'logoUrl', this.value)">
+            </div>
           </div>
           
           <div class="form-group">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-              <label style="margin: 0;">Khuyến mãi hiển thị</label>
-              <button type="button" class="btn-delete" style="background: rgba(99, 102, 241, 0.15); color: #818cf8; border-color: rgba(99, 102, 241, 0.2); padding: 2px 6px; font-size: 10px;" onclick="randomizeRowPromo(${index})">Random</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <label style="margin: 0;">Mô tả khuyến mãi bên dưới tên</label>
+              <button type="button" class="btn-mini" style="color: #818cf8; border-color: rgba(99, 102, 241, 0.3);" onclick="randomizeRowPromo(${index})">Random câu mới</button>
             </div>
-            <input type="text" id="input-promo-${index}" value="${item.promo}" oninput="updateField(${index}, 'promo', this.value)">
+            <input type="text" id="input-promo-${index}" value="${escapeHtmlAttr(item.promo)}" oninput="updateField(${index}, 'promo', this.value)">
           </div>
           
           <div class="form-row">
             <div>
-              <label>Đường dẫn Cược ngay</label>
-              <input type="text" value="${item.linkBet}" oninput="updateField(${index}, 'linkBet', this.value)">
+              <label>Link nút Đăng Ký</label>
+              <input type="text" value="${escapeHtmlAttr(item.linkBet)}" oninput="updateField(${index}, 'linkBet', this.value)">
             </div>
             <div>
-              <label>Đường dẫn Đọc đánh giá</label>
-              <input type="text" value="${item.linkRev}" oninput="updateField(${index}, 'linkRev', this.value)">
+              <label>Link nút Xem Review</label>
+              <input type="text" value="${escapeHtmlAttr(item.linkRev)}" oninput="updateField(${index}, 'linkRev', this.value)">
             </div>
           </div>
-          
-          <div class="checkbox-container">
-            <input type="checkbox" id="hot-${index}" ${item.isHot ? 'checked' : ''} onchange="updateField(${index}, 'isHot', this.checked)">
-            <label for="hot-${index}" style="margin: 0; cursor: pointer; user-select: none;">Nhà cái này nổi bật (Hiện badge đỏ "UY TÍN")</label>
+
+          <div class="extra-fields-box" style="display: ${showExtra ? 'block' : 'none'};">
+            <div class="nhacai-inputs-grid" style="display: ${showRatingCfg ? 'grid' : 'none'}; margin-bottom: ${showBadgeCfg ? '10px' : '0'};">
+              <div>
+                <label>Điểm sao (1-5)</label>
+                <input type="number" step="0.1" min="1" max="5" value="${item.rating ?? 4.9}" oninput="updateField(${index}, 'rating', parseFloat(this.value) || 5)">
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <label style="margin: 0;">Số lượt bầu chọn</label>
+                  <button type="button" class="btn-mini" onclick="randomizeRowVotes(${index})" style="padding: 1px 6px; font-size: 10px;">Random</button>
+                </div>
+                <input type="number" id="input-votes-${index}" value="${item.votes ?? 15000}" oninput="updateField(${index}, 'votes', parseInt(this.value) || 0)">
+              </div>
+            </div>
+            <div class="checkbox-container" style="display: ${showBadgeCfg ? 'flex' : 'none'}; margin-top: 4px;">
+              <input type="checkbox" id="hot-${index}" ${item.isHot ? 'checked' : ''} onchange="updateField(${index}, 'isHot', this.checked)">
+              <label for="hot-${index}" style="margin: 0; cursor: pointer; user-select: none;">Hiện nhãn góc đỏ "UY TÍN" cho thẻ này</label>
+            </div>
           </div>
         `;
         container.appendChild(card);
@@ -727,270 +983,274 @@
       updatePreview();
     }
 
+    function moveRow(index, delta) {
+      const list = getCurrentList();
+      const target = index + delta;
+      if (target < 0 || target >= list.length) return;
+      const temp = list[index];
+      list[index] = list[target];
+      list[target] = temp;
+      renderRows();
+    }
+
+    function moveRowToOtherColumn(index) {
+      const sourceList = getCurrentList();
+      const targetCol = activeColumn === 'left' ? 'right' : 'left';
+      const [moved] = sourceList.splice(index, 1);
+      if (moved) {
+        columnsData[targetCol].push(moved);
+      }
+      renderRows();
+    }
+
     function randomizeRowVotes(index) {
+      const list = getCurrentList();
       const newVotes = getRandomVotes();
-      items[index].votes = newVotes;
-      document.getElementById(`input-votes-${index}`).value = newVotes;
+      list[index].votes = newVotes;
+      const input = document.getElementById(`input-votes-${index}`);
+      if (input) input.value = newVotes;
       updatePreview();
     }
 
     function randomizeRowPromo(index) {
-      const brandName = items[index] ? items[index].name : "";
+      const list = getCurrentList();
+      const brandName = list[index] ? list[index].name : "";
       const newPromo = getRandomPromo(brandName);
-      items[index].promo = newPromo;
-      document.getElementById(`input-promo-${index}`).value = newPromo;
+      list[index].promo = newPromo;
+      const input = document.getElementById(`input-promo-${index}`);
+      if (input) input.value = newPromo;
+      updatePreview();
+    }
+
+    function randomizeAllVotesDescending() {
+      ['left', 'right'].forEach(col => {
+        const list = columnsData[col];
+        const descVotes = getDescendingVotes(list.length);
+        list.forEach((item, idx) => {
+          item.votes = descVotes[idx];
+        });
+      });
+      renderRows();
+    }
+
+    function randomizeAllPromos() {
+      const list = getCurrentList();
+      list.forEach((item, index) => {
+        item.promo = getRandomPromo(item.name);
+        const input = document.getElementById(`input-promo-${index}`);
+        if (input) input.value = item.promo;
+      });
       updatePreview();
     }
 
     function updateField(index, field, value) {
-      items[index][field] = value;
+      const list = getCurrentList();
+      list[index][field] = value;
       if (field === 'name') {
         const headerEl = document.querySelectorAll(".nhacai-badge-num")[index];
         if (headerEl) {
-          headerEl.textContent = `Vị trí #${index + 1} - ${value || 'Chưa đặt tên'}`;
+          headerEl.textContent = `#${index + 1} (${activeColumn === 'left' ? 'Cột Trái' : 'Cột Phải'}) - ${value || 'Chưa đặt tên'}`;
         }
       }
       updatePreview();
     }
 
     function addNewRow() {
-      const brandName = "Nhà Cái Mới";
-      const randomPromo = getRandomPromo(brandName);
-      const randomRating = parseFloat((4.2 + Math.random() * 0.8).toFixed(1));
-      const randomVotes = getRandomVotes();
-
-      items.push({ 
-        name: brandName, 
-        rating: randomRating, 
-        votes: randomVotes, 
-        promo: randomPromo, 
-        logoUrl: "", 
-        linkBet: "#", 
-        linkRev: "#", 
-        isHot: Math.random() > 0.6
+      const list = getCurrentList();
+      const defaultTitle = activeColumn === 'left' ? "Nhà cái Mới" : "Cổng game Mới";
+      const palette = ["#1e3a8a", "#991b1b", "#065f46", "#6b21a8", "#b45309", "#0f172a"];
+      list.push({
+        name: defaultTitle,
+        rating: parseFloat((4.6 + Math.random() * 0.4).toFixed(1)),
+        votes: getRandomVotes(),
+        promo: getRandomPromo(defaultTitle),
+        logoUrl: "",
+        bgLogo: palette[list.length % palette.length],
+        linkBet: "#",
+        linkRev: "#",
+        isHot: false
       });
       renderRows();
     }
 
     function deleteRow(index) {
-      items.splice(index, 1);
+      const list = getCurrentList();
+      list.splice(index, 1);
       renderRows();
     }
 
-    // Độc giả ngược đoạn mã HTML
+    // Khôi phục thông minh từ cả mã HTML mẫu mới (2 cột casino-card) lẫn mẫu cũ (top10-item)
     function importOldWidgetHTML() {
       const rawHTML = document.getElementById("import-html-code").value.trim();
       const statusEl = document.getElementById("import-status-msg");
       
       if (!rawHTML) {
         statusEl.style.color = "#ef4444";
-        statusEl.textContent = "Vui lòng dán đoạn mã HTML!";
+        statusEl.textContent = "Vui lòng dán đoạn mã HTML cần khôi phục!";
         return;
       }
 
       try {
-        // Tạo DOM ảo từ chuỗi HTML
         const parser = new DOMParser();
         const doc = parser.parseFromString(rawHTML, "text/html");
-        
-        // Tìm element root (nếu không có thẻ top10-nhacai-widget thì dùng body)
         const root = doc.getElementById("top10-nhacai-widget") || doc.querySelector(".top10-widget-container") || doc.body;
 
-        // 1. Phân tích tiêu đề và mô tả
-        const headerH2 = root.querySelector(".top10-header h2, h2");
-        if (headerH2) {
-          const spanText = headerH2.querySelector("span") ? headerH2.querySelector("span").textContent : "";
-          if (spanText) {
-            document.getElementById("cfg-title").value = spanText;
-          } else {
-            let txt = headerH2.textContent.replace(/^Bảng xếp hạng\s*/i, "").trim();
-            document.getElementById("cfg-title").value = txt;
+        // 1. Kiểm tra Header tùy chọn
+        const headerEl = root.querySelector(".top10-header");
+        if (headerEl) {
+          document.getElementById("cfg-show-header").checked = true;
+          document.getElementById("header-config-fields").style.display = "block";
+          const h2 = headerEl.querySelector("h2");
+          if (h2) {
+            const span = h2.querySelector("span");
+            document.getElementById("cfg-title").value = span ? span.textContent.trim() : h2.textContent.trim();
           }
-        }
-        
-        const headerP = root.querySelector(".top10-header p, .top10-header span, p");
-        if (headerP) {
-          document.getElementById("cfg-desc").value = headerP.textContent.trim();
+          const p = headerEl.querySelector("p");
+          if (p) document.getElementById("cfg-desc").value = p.textContent.trim();
+        } else {
+          document.getElementById("cfg-show-header").checked = false;
+          document.getElementById("header-config-fields").style.display = "none";
         }
 
-        // Phân tích màu sắc và cấu hình kích thước từ thẻ style
+        // 2. Đọc cấu hình CSS
         const styleTag = root.querySelector("style") || doc.querySelector("style");
         if (styleTag) {
           const cssText = styleTag.innerHTML;
-          
-          // Regex tìm chiều rộng tối đa (max-width)
           const maxWidthMatch = cssText.match(/max-width:\s*(\d+)px/i);
           if (maxWidthMatch && maxWidthMatch[1]) {
             document.getElementById("cfg-max-width").value = maxWidthMatch[1];
           }
-          
-          // Regex tìm màu nền widget
-          const bgMatch = cssText.match(/#top10-nhacai-widget\s*\{[^}]+background:\s*([^;}\s]+)/i);
-          if (bgMatch && bgMatch[1]) {
-            const isTrans = bgMatch[1].trim().toLowerCase() === "transparent";
-            document.getElementById("cfg-color-bg-trans").checked = isTrans;
-            if (!isTrans && bgMatch[1].startsWith("#")) {
-              document.getElementById("cfg-color-bg").value = bgMatch[1];
-            }
-          }
-          
-          // Regex tìm màu nút cược
-          const btnMatch = cssText.match(/\.top10-btn-bet\s*\{[^}]+background:\s*([^;}\s]+)/i);
-          if (btnMatch && btnMatch[1] && btnMatch[1].startsWith("#")) {
-            document.getElementById("cfg-color-btn").value = btnMatch[1];
-          }
-
-          // Regex tìm màu chữ tiêu đề gradient màu số 1
-          const txtColorMatch = cssText.match(/\.top10-header h2 span\s*\{[^}]+gradient\(135deg,\s*([^,\s]+)/i);
-          if (txtColorMatch && txtColorMatch[1] && txtColorMatch[1].startsWith("#")) {
-            document.getElementById("cfg-color-text").value = txtColorMatch[1];
-          }
-
-          // Regex tìm màu nền dòng (card)
-          const cardBgMatch = cssText.match(/\.top10-item\s*\{[^}]+background:\s*([^;}\s]+)/i);
+          const cardBgMatch = cssText.match(/\.(?:casino-card|top10-item)\s*\{[^}]*background:\s*([^;}\s]+)/i);
           if (cardBgMatch && cardBgMatch[1]) {
-            const isTrans = cardBgMatch[1].trim().toLowerCase() === "transparent";
+            const val = cardBgMatch[1].trim();
+            const isTrans = val.toLowerCase() === "transparent";
             document.getElementById("cfg-color-card-bg-trans").checked = isTrans;
-            if (!isTrans && cardBgMatch[1].startsWith("#")) {
-              document.getElementById("cfg-color-card-bg").value = cardBgMatch[1];
+            if (!isTrans && val.startsWith("#")) {
+              document.getElementById("cfg-color-card-bg").value = val.length === 4
+                ? "#" + val[1] + val[1] + val[2] + val[2] + val[3] + val[3]
+                : val;
             }
           }
-
-          // Regex tìm màu viền khung
-          const borderMatch = cssText.match(/\.top10-item\s*\{[^}]+border:\s*[0-9a-zA-Z\s]+([^;}\s]+)/i);
-          if (borderMatch && borderMatch[1]) {
-            const isTrans = borderMatch[1].trim().toLowerCase() === "transparent";
-            document.getElementById("cfg-color-border-trans").checked = isTrans;
-            if (!isTrans && borderMatch[1].startsWith("#")) {
-              document.getElementById("cfg-color-border").value = borderMatch[1];
-            }
-          }
-
-          // Regex tìm màu chữ chính
-          const txtMainMatch = cssText.match(/#top10-nhacai-widget\s*\{[^}]+color:\s*([^;}\s]+)/i);
-          if (txtMainMatch && txtMainMatch[1] && txtMainMatch[1].startsWith("#")) {
-            document.getElementById("cfg-color-text-main").value = txtMainMatch[1];
-          }
-
-          // Regex tìm màu chữ phụ
-          const txtMutedMatch = cssText.match(/\.top10-header p\s*\{[^}]+color:\s*([^;}\s]+)/i);
-          if (txtMutedMatch && txtMutedMatch[1] && txtMutedMatch[1].startsWith("#")) {
-            document.getElementById("cfg-color-text-muted").value = txtMutedMatch[1];
-          }
-
-          // Regex tìm màu chữ nút cược
-          const btnTxtMatch = cssText.match(/\.top10-btn-bet\s*\{[^}]+color:\s*([^;}\s]+)/i);
-          if (btnTxtMatch && btnTxtMatch[1] && btnTxtMatch[1].startsWith("#")) {
-            document.getElementById("cfg-color-btn-text").value = btnTxtMatch[1];
-          }
-
-          // Regex tìm màu chữ nút review
-          const revTxtMatch = cssText.match(/\.top10-btn-rev\s*\{[^}]+color:\s*([^;}\s]+)/i);
-          if (revTxtMatch && revTxtMatch[1] && revTxtMatch[1].startsWith("#")) {
-            document.getElementById("cfg-color-rev-text").value = revTxtMatch[1];
+          const btnColorMatch = cssText.match(/btn-register\s*\{[^}]*linear-gradient\(135deg,\s*(#[0-9a-fA-F]{6})/i)
+            || cssText.match(/\.top10-btn-bet\s*\{[^}]*background:\s*(#[0-9a-fA-F]{6})/i);
+          if (btnColorMatch && btnColorMatch[1]) {
+            document.getElementById("cfg-color-btn").value = btnColorMatch[1];
           }
         }
 
-        // 3. Phân tích danh sách các nhà cái (hỗ trợ mọi class thẻ)
-        let cardElements = doc.querySelectorAll("#top10-nhacai-widget .top10-item, .top10-item, .nhacai-card, [class*='top10-item']");
-        if (cardElements.length === 0) {
-          cardElements = doc.querySelectorAll(".top10-list > div");
-        }
-        if (cardElements.length === 0) {
-          throw new Error("Không tìm thấy các dòng nhà cái trong mã HTML dán vào!");
-        }
+        // Hàm parse 1 thẻ card bất kỳ (.casino-card hoặc .top10-item)
+        function parseSingleCard(el, index, descVotes, commonBase) {
+          const nameEl = el.querySelector(".casino-info h3, .top10-info h3, h3, h4, strong");
+          const name = nameEl ? nameEl.textContent.trim() : `Nhà cái #${index + 1}`;
 
-        const parsedItems = [];
-        let allLogoUrls = [];
-
-        cardElements.forEach((el) => {
-          const imgEl = el.querySelector(".top10-logo-container img, img");
-          if (imgEl && imgEl.getAttribute("src")) {
-            allLogoUrls.push(imgEl.getAttribute("src").trim());
-          }
-        });
-
-        // Tìm tiền tố (Base URL) chung dài nhất của các logo
-        let commonBase = "";
-        if (allLogoUrls.length > 0) {
-          const firstUrl = allLogoUrls[0];
-          const lastSlashIdx = firstUrl.lastIndexOf("/");
-          if (lastSlashIdx !== -1) {
-            let potentialBase = firstUrl.substring(0, lastSlashIdx + 1);
-            const isCommon = allLogoUrls.every(url => url.startsWith(potentialBase));
-            if (isCommon) {
-              commonBase = potentialBase;
-            }
-          }
-        }
-
-        if (commonBase) {
-          document.getElementById("cfg-logo-base").value = commonBase;
-        }
-
-        // Tạo danh sách lượt bầu chọn (Vote) lớn giảm dần từ Top 1 trở xuống
-        const descVotes = getDescendingVotes(cardElements.length);
-
-        cardElements.forEach((el, index) => {
-          // Tên nhà cái
-          const nameEl = el.querySelector(".top10-info h3, h3, h4, .top10-title, strong");
-          let rawName = nameEl ? nameEl.textContent.trim() : "Nhà cái";
-          // Lọc sạch số vị trí nếu có
-          let name = rawName.replace(/^(?:Vị trí\s*#?\d+|Top\s*\d+|#\d+|\d+[\s.-]+)/i, "").trim() || rawName;
-          
-          // Logo
-          const imgEl = el.querySelector(".top10-logo-container img, img");
-          let logoUrl = imgEl ? imgEl.getAttribute("src").trim() : "";
-          
-          // Nếu có commonBase, lọc bỏ phần base để chỉ giữ lại tên file
+          const imgEl = el.querySelector(".casino-logo img, .top10-logo-container img, img");
+          let logoUrl = imgEl && imgEl.getAttribute("src") ? imgEl.getAttribute("src").trim() : "";
           if (commonBase && logoUrl.startsWith(commonBase)) {
-            logoUrl = logoUrl.replace(commonBase, "");
-          }
-          
-          // Rating
-          const ratingNumEl = el.querySelector(".top10-rating-num, .rating");
-          let rating = parseFloat((4.5 + Math.random() * 0.5).toFixed(1));
-          if (ratingNumEl) {
-            const rawText = ratingNumEl.textContent;
-            const ratingMatch = rawText.match(/^([0-9.]+)\/5/);
-            if (ratingMatch) rating = parseFloat(ratingMatch[1]);
+            logoUrl = logoUrl.slice(commonBase.length);
           }
 
-          // LUÔN LUÔN tự động ngẫu nhiên hóa lượt bầu chọn (Vote) lớn giảm dần
-          const votes = descVotes[index];
+          // Lấy mô tả/promo
+          let promo = "";
+          const dedicatedPromo = el.querySelector(".casino-desc, .top10-promo");
+          if (dedicatedPromo) {
+            promo = dedicatedPromo.textContent.trim();
+          } else {
+            const infoEl = el.querySelector(".casino-info");
+            if (infoEl) {
+              const clone = infoEl.cloneNode(true);
+              clone.querySelectorAll("h3, .top10-rating").forEach(n => n.remove());
+              promo = clone.textContent.trim();
+            }
+          }
+          if (!promo) promo = getRandomPromo(name);
 
-          // LUÔN LUÔN tự động ngẫu nhiên hóa câu khuyến mãi chứa tên Brand
-          const promo = getRandomPromo(name);
+          // Rating & Votes
+          const ratingEl = el.querySelector(".top10-rating-num, .rating");
+          let rating = 4.9;
+          let votes = descVotes[index] || getRandomVotes();
+          if (ratingEl) {
+            const mRate = ratingEl.textContent.match(/([0-9.]+)\s*\/\s*5/);
+            if (mRate) rating = parseFloat(mRate[1]);
+            const mVote = ratingEl.textContent.match(/\(([0-9.,]+)\s*vote/i);
+            if (mVote) votes = parseInt(mVote[1].replace(/[.,]/g, ""), 10) || votes;
+          }
 
-          // Link cược và link review
-          const btnBet = el.querySelector(".top10-btn-bet, a[class*='bet'], a[href*='http']");
-          const linkBet = btnBet ? btnBet.getAttribute("href") : "#";
-          
-          const btnRev = el.querySelector(".top10-btn-rev, a[class*='rev'], a[href*='danh-gia']");
-          const linkRev = btnRev ? btnRev.getAttribute("href") : "#";
+          // Buttons
+          const btnBet = el.querySelector(".btn-register, .top10-btn-bet, .casino-buttons a:first-child");
+          const btnRev = el.querySelector(".btn-review, .top10-btn-rev, .casino-buttons a:last-child");
+          if (btnBet && btnBet.textContent.trim()) {
+            document.getElementById("cfg-btn-bet-label").value = btnBet.textContent.trim();
+          }
+          if (btnRev && btnRev !== btnBet && btnRev.textContent.trim()) {
+            document.getElementById("cfg-btn-rev-label").value = btnRev.textContent.trim();
+          }
 
-          // Tag UY TÍN
-          const badge = el.querySelector(".top10-badge-top, [class*='badge']");
-          const isHot = !!badge || index < 2;
-
-          parsedItems.push({
+          const badge = el.querySelector(".top10-badge-top, .casino-badge");
+          return {
             name,
             rating,
             votes,
             logoUrl,
+            bgLogo: "#1e293b",
             promo,
-            linkBet,
-            linkRev,
-            isHot
-          });
-        });
+            linkBet: btnBet ? (btnBet.getAttribute("href") || "#") : "#",
+            linkRev: btnRev ? (btnRev.getAttribute("href") || "#") : "#",
+            isHot: !!badge
+          };
+        }
 
-        // Áp dụng dữ liệu đã đọc
-        items = parsedItems;
+        // Thu thập tất cả logo để tìm Base URL chung
+        const allImgs = Array.from(root.querySelectorAll(".casino-logo img, .top10-logo-container img, img"))
+          .map(img => (img.getAttribute("src") || "").trim())
+          .filter(Boolean);
+        let commonBase = "";
+        if (allImgs.length > 0 && (allImgs[0].startsWith("http://") || allImgs[0].startsWith("https://"))) {
+          const slashIdx = allImgs[0].lastIndexOf("/");
+          if (slashIdx > 8) {
+            let candidate = allImgs[0].substring(0, slashIdx + 1);
+            while (!allImgs.every(u => u.startsWith(candidate)) && candidate.length > 10) {
+              candidate = candidate.substring(0, candidate.slice(0, -1).lastIndexOf("/") + 1);
+            }
+            if (candidate && candidate.startsWith("http") && candidate.split("/").length > 3) {
+              commonBase = candidate;
+              document.getElementById("cfg-logo-base").value = commonBase;
+            }
+          }
+        }
+
+        // Tự động nhận diện các thành phần bật/tắt
+        document.getElementById("cfg-show-rating").checked = !!root.querySelector(".top10-rating");
+        document.getElementById("cfg-show-badge").checked = !!root.querySelector(".top10-badge-top, .casino-badge");
+        const rankNodes = Array.from(root.querySelectorAll(".top10-rank, .rank"));
+        document.getElementById("cfg-show-rank").checked = rankNodes.some(r => r.textContent.trim().length > 0);
+
+        // Kiểm tra xem HTML có chia 2 cột (.top10-col hoặc Flatsome .col) không
+        const colContainers = root.querySelectorAll(".top10-col, .col");
+        if (colContainers.length >= 2) {
+          const leftEls = colContainers[0].querySelectorAll(".casino-card, .top10-item");
+          const rightEls = colContainers[1].querySelectorAll(".casino-card, .top10-item");
+          const leftVotes = getDescendingVotes(leftEls.length);
+          const rightVotes = getDescendingVotes(rightEls.length);
+
+          columnsData.left = Array.from(leftEls).map((el, i) => parseSingleCard(el, i, leftVotes, commonBase));
+          columnsData.right = Array.from(rightEls).map((el, i) => parseSingleCard(el, i, rightVotes, commonBase));
+          document.getElementById("cfg-columns").value = "2";
+        } else {
+          // Nếu là danh sách 1 cột cũ -> tự chia nửa đầu sang Cột Trái, nửa sau sang Cột Phải
+          const allCards = root.querySelectorAll(".casino-card, .top10-item");
+          if (allCards.length === 0) {
+            throw new Error("Không tìm thấy thẻ nhà cái/cổng game nào trong mã HTML!");
+          }
+          const votes = getDescendingVotes(allCards.length);
+          const parsedAll = Array.from(allCards).map((el, i) => parseSingleCard(el, i, votes, commonBase));
+          const mid = Math.ceil(parsedAll.length / 2);
+          columnsData.left = parsedAll.slice(0, mid);
+          columnsData.right = parsedAll.slice(mid);
+        }
+
         renderRows();
-        
         statusEl.style.color = "#10b981";
-        statusEl.textContent = "Khôi phục thành công! Đã tự động tạo vote lớn (giảm dần) và khuyến mãi có tên brand.";
+        statusEl.textContent = `Khôi phục thành công (${columnsData.left.length} mục Cột Trái, ${columnsData.right.length} mục Cột Phải)!`;
         document.getElementById("import-html-code").value = "";
       } catch (err) {
         statusEl.style.color = "#ef4444";
@@ -999,46 +1259,37 @@
       }
     }
 
-    // Gắn sự kiện lắng nghe trực tiếp
-    document.getElementById("cfg-title").addEventListener("input", updatePreview);
-    document.getElementById("cfg-desc").addEventListener("input", updatePreview);
-    document.getElementById("cfg-max-width").addEventListener("input", updatePreview);
-    document.getElementById("cfg-color-btn").addEventListener("input", updatePreview);
-    document.getElementById("cfg-color-text").addEventListener("input", updatePreview);
-    document.getElementById("cfg-color-bg").addEventListener("input", updatePreview);
-    document.getElementById("cfg-color-card-bg").addEventListener("input", updatePreview);
-    document.getElementById("cfg-color-border").addEventListener("input", updatePreview);
-    // Gắn sự kiện lắng nghe trực tiếp
-    document.getElementById("cfg-title").addEventListener("input", updatePreview);
-    document.getElementById("cfg-desc").addEventListener("input", updatePreview);
-    document.getElementById("cfg-max-width").addEventListener("input", updatePreview);
-    document.getElementById("cfg-logo-base").addEventListener("input", updatePreview);
-    document.getElementById("cfg-color-btn").addEventListener("input", updatePreview);
-    document.getElementById("cfg-color-text").addEventListener("input", updatePreview);
-    document.getElementById("cfg-color-bg").addEventListener("input", updatePreview);
-    document.getElementById("cfg-color-card-bg").addEventListener("input", updatePreview);
-    document.getElementById("cfg-color-border").addEventListener("input", updatePreview);
-    document.getElementById("cfg-color-text-main").addEventListener("input", updatePreview);
-    document.getElementById("cfg-color-text-muted").addEventListener("input", updatePreview);
-    document.getElementById("cfg-color-btn-text").addEventListener("input", updatePreview);
-    document.getElementById("cfg-color-rev-text").addEventListener("input", updatePreview);
-
-    document.getElementById("cfg-color-bg-trans").addEventListener("change", updatePreview);
-    document.getElementById("cfg-color-card-bg-trans").addEventListener("change", updatePreview);
-    document.getElementById("cfg-color-border-trans").addEventListener("change", updatePreview);
-
-    // Hàm phụ để lấy link ảnh đầy đủ
-    function getFullLogoUrl(logoUrl) {
-      if (!logoUrl) return "";
-      const base = document.getElementById("cfg-logo-base").value.trim();
-      // Nếu logoUrl đã là link tuyệt đối (bắt đầu bằng http/https) hoặc base rỗng thì trả về nguyên bản
-      if (logoUrl.startsWith("http://") || logoUrl.startsWith("https://") || !base) {
-        return logoUrl;
-      }
-      return base + logoUrl;
+    // Hàm điều chỉnh độ sáng màu Hex để tạo dải màu gradient tự nhiên cho nút Đăng Ký
+    function lightenHex(hex, amount = 38) {
+      const clean = String(hex || "#ff1f1f").replace("#", "");
+      if (clean.length !== 6) return "#ff4d4d";
+      const r = Math.min(255, Math.max(0, parseInt(clean.slice(0, 2), 16) + amount));
+      const g = Math.min(255, Math.max(0, parseInt(clean.slice(2, 4), 16) + amount));
+      const b = Math.min(255, Math.max(0, parseInt(clean.slice(4, 6), 16) + amount));
+      return "#" + [r, g, b].map(v => v.toString(16).padStart(2, "0")).join("");
     }
 
-    let activeTab = 'full';
+    function hexToRgba(hex, alpha = 0.3) {
+      const clean = String(hex || "#ff1f1f").replace("#", "");
+      if (clean.length !== 6) return `rgba(255, 31, 31, ${alpha})`;
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    // Lấy đường dẫn ảnh logo đầy đủ
+    function getFullLogoUrl(logoUrl) {
+      if (!logoUrl) return "";
+      const trimmed = logoUrl.trim();
+      const base = document.getElementById("cfg-logo-base").value.trim();
+      if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("data:") || !base) {
+        return trimmed;
+      }
+      const normalizedBase = base.endsWith("/") ? base : base + "/";
+      const normalizedPath = trimmed.startsWith("/") ? trimmed.slice(1) : trimmed;
+      return normalizedBase + normalizedPath;
+    }
 
     function switchCodeTab(tab) {
       activeTab = tab;
@@ -1061,13 +1312,23 @@
     }
 
     function buildCSSCode() {
-      const maxWidth = document.getElementById("cfg-max-width").value || "900";
+      const maxWidth = document.getElementById("cfg-max-width").value || "1220";
+      const colMode = document.getElementById("cfg-columns").value;
+      const showHeader = document.getElementById("cfg-show-header").checked;
+      const showRating = document.getElementById("cfg-show-rating").checked;
+      const showRank = document.getElementById("cfg-show-rank").checked;
+      const showBadge = document.getElementById("cfg-show-badge").checked;
+
       const colorBtn = document.getElementById("cfg-color-btn").value;
+      const colorBtnLight = lightenHex(colorBtn, 42);
+      const colorBtnShadow = hexToRgba(colorBtn, 0.3);
+      const colorBtnShadowHover = hexToRgba(colorBtn, 0.45);
+      const colorBtnText = document.getElementById("cfg-color-btn-text").value;
+      const colorRevBg = document.getElementById("cfg-color-rev-bg").value;
+      const colorRevText = document.getElementById("cfg-color-rev-text").value;
       const colorText = document.getElementById("cfg-color-text").value;
       const colorTextMain = document.getElementById("cfg-color-text-main").value;
       const colorTextMuted = document.getElementById("cfg-color-text-muted").value;
-      const colorBtnText = document.getElementById("cfg-color-btn-text").value;
-      const colorRevText = document.getElementById("cfg-color-rev-text").value;
 
       const isBgTrans = document.getElementById("cfg-color-bg-trans").checked;
       const isCardTrans = document.getElementById("cfg-color-card-bg-trans").checked;
@@ -1077,121 +1338,349 @@
       const colorCardBg = isCardTrans ? 'transparent' : document.getElementById("cfg-color-card-bg").value;
       const colorBorder = isBorderTrans ? 'transparent' : document.getElementById("cfg-color-border").value;
 
-      return `#top10-nhacai-widget {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  box-sizing: border-box;
-  max-width: ${maxWidth}px;
-  margin: 20px auto;
-  padding: 15px;
-  background: ${colorBg};
-  border-radius: 16px;
-  border: 1px solid ${colorBorder};
-  color: ${colorTextMain};
+      const gridColsCss = colMode === "1" ? "1fr" : "repeat(2, minmax(0, 1fr))";
+
+      let extraCss = "";
+      if (showHeader) {
+        extraCss += `
+#top10-nhacai-widget .top10-header {
+  text-align: center;
+  margin-bottom: 24px;
 }
-#top10-nhacai-widget * { box-sizing: border-box; }
-.top10-header { text-align: center; margin-bottom: 25px; }
-.top10-header h2 {
+#top10-nhacai-widget .top10-header h2 {
   font-size: 24px;
   font-weight: 800;
   color: ${colorTextMain};
   margin: 0 0 8px 0;
   text-transform: uppercase;
-  letter-spacing: -0.5px;
 }
-.top10-header h2 span {
-  background: linear-gradient(135deg, ${colorText}, #881337);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+#top10-nhacai-widget .top10-header h2 span {
+  color: ${colorText};
 }
-.top10-header p { font-size: 14px; color: ${colorTextMuted}; margin: 0; }
-.top10-list { display: flex; flex-direction: column; gap: 12px; }
-.top10-item {
-  display: grid;
-  grid-template-columns: 50px 110px 1fr 140px 150px;
+#top10-nhacai-widget .top10-header p {
+  font-size: 14px;
+  color: ${colorTextMuted};
+  margin: 0;
+}`;
+      }
+      if (showRank) {
+        extraCss += `
+#top10-nhacai-widget .casino-rank {
+  font-size: 18px;
+  font-weight: 800;
+  color: #94a3b8;
+  min-width: 28px;
+  text-align: center;
+}
+#top10-nhacai-widget .casino-card:nth-child(1) .casino-rank { color: #f59e0b; font-size: 20px; }
+#top10-nhacai-widget .casino-card:nth-child(2) .casino-rank { color: #64748b; font-size: 19px; }
+#top10-nhacai-widget .casino-card:nth-child(3) .casino-rank { color: #b45309; }`;
+      }
+      if (showRating) {
+        extraCss += `
+#top10-nhacai-widget .top10-rating {
+  display: flex;
   align-items: center;
-  background: ${colorCardBg};
-  border: 1px solid ${colorBorder};
-  border-radius: 12px;
-  padding: 12px 16px;
-  transition: all 0.2s ease-in-out;
-  position: relative;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #fbbf24;
+  margin: 2px 0 3px 0;
+  line-height: 1.3;
 }
-.top10-item:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04); border-color: ${colorBtn}; }
-.top10-badge-top {
+#top10-nhacai-widget .top10-rating-num {
+  color: ${colorTextMuted};
+  font-size: 11.5px;
+  font-weight: 600;
+}`;
+      }
+      if (showBadge) {
+        extraCss += `
+#top10-nhacai-widget .casino-badge {
   position: absolute;
   top: -1px;
-  left: 15px;
-  background: #e11d48;
+  left: 18px;
+  background: ${colorBtn};
   color: #ffffff;
-  font-size: 8px;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 0 0 4px 4px;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 0 0 6px 6px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  z-index: 10;
+  letter-spacing: 0.4px;
+  z-index: 2;
+}`;
+      }
+
+      return `#top10-nhacai-widget {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+  max-width: ${maxWidth}px;
+  margin: 16px auto;
+  padding: ${isBgTrans ? '0 10px' : '20px'};
+  background: ${colorBg};
+  border-radius: 16px;
+  color: ${colorTextMain};
 }
-.top10-rank { font-size: 20px; font-weight: 800; color: #94a3b8; display: flex; align-items: center; justify-content: center; }
-.top10-item:nth-child(1) .top10-rank { color: #fbbf24; font-size: 24px; }
-.top10-item:nth-child(2) .top10-rank { color: #94a3b8; font-size: 22px; }
-.top10-item:nth-child(3) .top10-rank { color: #b45309; font-size: 20px; }
-.top10-logo-container { display: flex; align-items: center; justify-content: center; padding-right: 12px; }
-.top10-logo-container img { max-width: 80px; max-height: 40px; object-fit: contain; }
-.top10-logo-text { font-size: 14px; font-weight: 800; color: #ffffff; background: #1e293b; padding: 6px 12px; border-radius: 6px; }
-.top10-info h3 { font-size: 16px; font-weight: 700; margin: 0 0 4px 0; color: ${colorTextMain}; }
-.top10-rating { display: flex; align-items: center; gap: 4px; color: #fbbf24; font-size: 13px; }
-.top10-rating-num { color: ${colorTextMuted}; font-weight: 600; font-size: 11px; margin-left: 2px; }
-.top10-promo { font-size: 12px; color: #ef4444; font-weight: 600; line-height: 1.4; border-left: 2px solid #fecaca; padding-left: 10px; }
-.top10-actions { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
-.top10-btn { display: block; text-align: center; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; transition: all 0.15s ease-in-out; }
-.top10-btn-bet { background: ${colorBtn}; color: ${colorBtnText}; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.15); }
-.top10-btn-bet:hover { opacity: 0.9; transform: translateY(-1px); }
-.top10-btn-rev { background: #f1f5f9; color: ${colorRevText}; border: 1px solid ${colorBorder}; }
-.top10-btn-rev:hover { background: #e2e8f0; }
+#top10-nhacai-widget * {
+  box-sizing: border-box;
+}${extraCss}
+#top10-nhacai-widget .top10-grid {
+  display: grid;
+  grid-template-columns: ${gridColsCss};
+  gap: 20px;
+  align-items: start;
+}
+#top10-nhacai-widget .top10-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  container-type: inline-size;
+}
+#top10-nhacai-widget .casino-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: ${colorCardBg};
+  border: 1px solid ${colorBorder};
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+  transition: all 0.25s ease;
+}
+#top10-nhacai-widget .casino-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+#top10-nhacai-widget .casino-logo {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#top10-nhacai-widget .casino-logo img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+#top10-nhacai-widget .casino-logo-fallback {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  background: #1e293b;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4px;
+  line-height: 1.2;
+}
+#top10-nhacai-widget .casino-info {
+  flex: 1 1 120px;
+  min-width: 0;
+  margin-left: 2px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: ${colorTextMuted};
+}
+#top10-nhacai-widget .casino-info h3 {
+  margin: 0 0 2px 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: ${colorTextMain};
+}
+#top10-nhacai-widget .casino-desc {
+  margin: 0;
+}
+#top10-nhacai-widget .casino-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+#top10-nhacai-widget .casino-buttons a {
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 7px 11px;
+  border-radius: 9px;
+  transition: all 0.2s ease;
+  text-align: center;
+  white-space: nowrap;
+  display: inline-block;
+}
+#top10-nhacai-widget .casino-buttons a.btn-register {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, ${colorBtn}, ${colorBtnLight});
+  color: ${colorBtnText};
+  font-weight: 900;
+  border: 2px solid ${colorBtn};
+  box-shadow: 0 10px 22px ${colorBtnShadow};
+  animation: top10PulseReg 2s infinite;
+}
+#top10-nhacai-widget .casino-buttons a.btn-register:hover {
+  transform: scale(1.06);
+  box-shadow: 0 12px 30px ${colorBtnShadowHover};
+}
+#top10-nhacai-widget .casino-buttons a.btn-register::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -85%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-20deg);
+}
+#top10-nhacai-widget .casino-buttons a.btn-register:hover::before {
+  animation: top10ShineMove 0.7s ease;
+}
+#top10-nhacai-widget .casino-buttons a.btn-review {
+  background: ${colorRevBg};
+  color: ${colorRevText};
+  border: 1px solid #d9e0ff;
+  opacity: 0.85;
+}
+#top10-nhacai-widget .casino-buttons a.btn-review:hover {
+  opacity: 1;
+  filter: brightness(0.97);
+}
+@keyframes top10PulseReg {
+  0%, 100% { box-shadow: 0 10px 22px ${colorBtnShadow}; }
+  50% { box-shadow: 0 12px 30px ${colorBtnShadowHover}; }
+}
+@keyframes top10ShineMove {
+  0% { left: -85%; }
+  100% { left: 130%; }
+}
+@container (max-width: 380px) {
+  #top10-nhacai-widget .casino-card {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+  #top10-nhacai-widget .casino-buttons {
+    width: 100%;
+    margin-top: 4px;
+  }
+  #top10-nhacai-widget .casino-buttons a {
+    flex: 1;
+  }
+}
+@media (max-width: 991px) {
+  #top10-nhacai-widget .top10-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  #top10-nhacai-widget .casino-logo,
+  #top10-nhacai-widget .casino-logo img,
+  #top10-nhacai-widget .casino-logo-fallback {
+    width: 60px;
+    height: 60px;
+  }
+  #top10-nhacai-widget .casino-info h3 {
+    font-size: 16px;
+  }
+}
 @media (max-width: 768px) {
-  .top10-item { grid-template-columns: 40px 100px 1fr; grid-template-rows: auto auto; gap: 10px; padding: 16px; }
-  .top10-promo { grid-column: 1 / -1; border-left: none; border-top: 1px dashed #e2e8f0; padding-left: 0; padding-top: 8px; margin-top: 4px; }
-  .top10-actions { grid-column: 1 / -1; flex-direction: row; }
-  .top10-btn { flex: 1; }
+  #top10-nhacai-widget .casino-card {
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+  #top10-nhacai-widget .casino-logo,
+  #top10-nhacai-widget .casino-logo img,
+  #top10-nhacai-widget .casino-logo-fallback {
+    width: 48px;
+    height: 48px;
+  }
+  #top10-nhacai-widget .casino-info {
+    margin-left: 4px;
+    font-size: 14.5px;
+  }
+  #top10-nhacai-widget .casino-buttons {
+    width: 100%;
+    margin-top: 6px;
+  }
+  #top10-nhacai-widget .casino-buttons a {
+    flex: 1;
+    font-size: 12.5px;
+    padding: 10px 0;
+  }
 }`;
     }
 
-    function buildHTMLOnlyCode() {
-      const title = document.getElementById("cfg-title").value;
-      const desc = document.getElementById("cfg-desc").value;
-
-      return `<div id="top10-nhacai-widget" class="top10-widget-container">
-  <div class="top10-header">
-    <h2>Bảng xếp hạng <span>${title}</span></h2>
-    <p>${desc}</p>
-  </div>
-  <div class="top10-list">
-    ${items.map((item, index) => {
-      const stars = Array(5).fill("★").map((_, i) => `<span style="color: ${i < Math.round(item.rating) ? '#fbbf24' : '#cbd5e1'}">★</span>`).join("");
+    function renderCardHTML(item, index, opts) {
+      const { showRank, showRating, showBadge, btnBetLabel, btnRevLabel } = opts;
       const fullLogoUrl = getFullLogoUrl(item.logoUrl);
-      const logoContent = fullLogoUrl 
-        ? `<img src="${fullLogoUrl}" alt="${item.name}">` 
-        : `<div class="top10-logo-text">${item.name}</div>`;
-      
-      return `
-      <div class="top10-item">
-        ${item.isHot ? '<span class="top10-badge-top">UY TÍN</span>' : ''}
-        <div class="top10-rank">#${index + 1}</div>
-        <div class="top10-logo-container">${logoContent}</div>
-        <div class="top10-info">
-          <h3>${item.name}</h3>
-          <div class="top10-rating">
-            <span>${stars}</span>
-            <span class="top10-rating-num">${item.rating}/5 (${item.votes.toLocaleString()} vote)</span>
-          </div>
+      const badgeShort = getBrandBadgeText(item.name);
+      const bgLogo = item.bgLogo || "#1e293b";
+
+      const logoHTML = fullLogoUrl
+        ? `<img src="${escapeHtmlAttr(fullLogoUrl)}" alt="${escapeHtmlAttr(item.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="casino-logo-fallback" style="display:none;background:${bgLogo};">${escapeHtmlAttr(badgeShort)}</div>`
+        : `<div class="casino-logo-fallback" style="background:${bgLogo};">${escapeHtmlAttr(badgeShort)}</div>`;
+
+      const badgeHTML = (showBadge && item.isHot) ? `\n        <span class="casino-badge">UY TÍN</span>` : "";
+      const rankHTML = showRank ? `\n        <div class="casino-rank">#${index + 1}</div>` : "";
+
+      let ratingHTML = "";
+      if (showRating) {
+        const rateVal = Number(item.rating || 5);
+        const voteVal = Number(item.votes || 15000);
+        const stars = Array(5).fill("★").map((_, i) => `<span style="color:${i < Math.round(rateVal) ? '#fbbf24' : '#cbd5e1'}">★</span>`).join("");
+        ratingHTML = `\n          <div class="top10-rating"><span>${stars}</span><span class="top10-rating-num">${rateVal}/5 (${voteVal.toLocaleString()} vote)</span></div>`;
+      }
+
+      return `      <div class="casino-card">${badgeHTML}${rankHTML}
+        <div class="casino-logo">${logoHTML}</div>
+        <div class="casino-info">
+          <h3>${escapeHtmlAttr(item.name)}</h3>${ratingHTML}
+          <div class="casino-desc">${escapeHtmlAttr(item.promo)}</div>
         </div>
-        <div class="top10-promo">${item.promo}</div>
-        <div class="top10-actions">
-          <a href="${item.linkBet}" class="top10-btn top10-btn-bet" target="_blank" rel="nofollow">CƯỢC NGAY</a>
-          <a href="${item.linkRev}" class="top10-btn top10-btn-rev" target="_blank" rel="nofollow">Đánh Giá</a>
+        <div class="casino-buttons">
+          <a href="${escapeHtmlAttr(item.linkBet)}" class="btn-register" target="_blank" rel="nofollow">${escapeHtmlAttr(btnBetLabel)}</a>
+          <a href="${escapeHtmlAttr(item.linkRev)}" class="btn-review" target="_blank" rel="nofollow">${escapeHtmlAttr(btnRevLabel)}</a>
         </div>
       </div>`;
-    }).join("\n    ")}
+    }
+
+    function buildHTMLOnlyCode() {
+      const showHeader = document.getElementById("cfg-show-header").checked;
+      const showRank = document.getElementById("cfg-show-rank").checked;
+      const showRating = document.getElementById("cfg-show-rating").checked;
+      const showBadge = document.getElementById("cfg-show-badge").checked;
+      const title = document.getElementById("cfg-title").value.trim();
+      const desc = document.getElementById("cfg-desc").value.trim();
+      const btnBetLabel = document.getElementById("cfg-btn-bet-label").value.trim() || "Đăng Ký";
+      const btnRevLabel = document.getElementById("cfg-btn-rev-label").value.trim() || "Xem Review";
+
+      const opts = { showRank, showRating, showBadge, btnBetLabel, btnRevLabel };
+
+      const headerBlock = showHeader
+        ? `\n  <div class="top10-header">\n    <h2><span>${escapeHtmlAttr(title)}</span></h2>\n    <p>${escapeHtmlAttr(desc)}</p>\n  </div>`
+        : "";
+
+      const leftCards = columnsData.left.map((item, idx) => renderCardHTML(item, idx, opts)).join("\n");
+      const rightCards = columnsData.right.map((item, idx) => renderCardHTML(item, idx, opts)).join("\n");
+
+      return `<div id="top10-nhacai-widget" class="top10-widget-container">${headerBlock}
+  <div class="top10-grid">
+    <div class="top10-col">
+${leftCards}
+    </div>
+    <div class="top10-col">
+${rightCards}
+    </div>
   </div>
 </div>`;
     }
@@ -1241,11 +1730,38 @@
       copyCode(activeTab);
     }
 
-    function generateWidgetCode() {
-      copyCode('full');
-    }
+    // Lắng nghe sự kiện trên toàn bộ input cấu hình
+    [
+      "cfg-title", "cfg-desc", "cfg-max-width", "cfg-logo-base",
+      "cfg-btn-bet-label", "cfg-btn-rev-label",
+      "cfg-color-btn", "cfg-color-btn-text", "cfg-color-rev-bg", "cfg-color-rev-text",
+      "cfg-color-card-bg", "cfg-color-border", "cfg-color-bg",
+      "cfg-color-text-main", "cfg-color-text-muted", "cfg-color-text"
+    ].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", updatePreview);
+    });
 
-    // Khởi tạo
+    [
+      "cfg-columns", "cfg-color-bg-trans", "cfg-color-card-bg-trans", "cfg-color-border-trans",
+      "cfg-show-rank"
+    ].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", updatePreview);
+    });
+
+    document.getElementById("cfg-show-header").addEventListener("change", function() {
+      document.getElementById("header-config-fields").style.display = this.checked ? "block" : "none";
+      updatePreview();
+    });
+
+    ["cfg-show-rating", "cfg-show-badge"].forEach(id => {
+      document.getElementById(id).addEventListener("change", () => {
+        renderRows();
+      });
+    });
+
+    // Khởi tạo ban đầu
     renderRows();
   </script>
 </body>
