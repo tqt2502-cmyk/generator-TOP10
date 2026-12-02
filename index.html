@@ -703,7 +703,8 @@
 
     <!-- CẤU HÌNH BÊN TRÁI -->
     <div class="panel">
-      <!-- KẾT NỐI & ĐẨY TỰ ĐỘNG LÊN WORDPRESS -->
+      <!-- KẾT NỐI & ĐẨY TỰ ĐỘNG LÊN WORDPRESS (Tự ẩn trên GitHub Pages, chỉ hiện khi chạy server local) -->
+      <div id="wp-deploy-section" style="display: none;">
       <div class="panel-title">
         Kết Nối & Đẩy Thẳng Lên WordPress
         <span class="badge-pill" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">Auto WP</span>
@@ -759,6 +760,7 @@
         </div>
 
         <div id="wp-status-box" class="wp-status-box"></div>
+      </div>
       </div>
 
       <!-- KHU VỰC IMPORT MÃ CŨ -->
@@ -2134,7 +2136,22 @@ ${rightCards}
       }
     }
 
+    // Chỉ hiện khung Kết Nối WordPress khi chạy cùng server Node.js (ẩn trên GitHub Pages)
+    async function initWpDeployVisibility() {
+      const host = window.location.hostname;
+      if (host !== "localhost" && host !== "127.0.0.1") return;
+      try {
+        const resp = await fetch("/api/health");
+        const data = await resp.json();
+        if (resp.ok && data.ok) {
+          const sec = document.getElementById("wp-deploy-section");
+          if (sec) sec.style.display = "block";
+        }
+      } catch (_) {}
+    }
+
     // Khởi tạo ban đầu
+    initWpDeployVisibility();
     renderSavedWpSitesDropdown();
     renderRows();
   </script>
