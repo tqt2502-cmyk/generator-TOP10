@@ -1649,18 +1649,22 @@
 }
 #top10-nhacai-widget .casino-logo {
   flex-shrink: 0;
-  width: 64px;
+  width: 68px;
   height: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 #top10-nhacai-widget .casino-logo img {
-  width: 64px;
-  height: 64px;
-  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain;
   border-radius: 8px;
   display: block;
+  margin: 0 !important;
 }
 #top10-nhacai-widget .casino-logo-fallback {
   width: 64px;
