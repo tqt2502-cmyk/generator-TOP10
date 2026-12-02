@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trình Tạo Widget Top Nhà Cái & Cổng Game - 2 Cột</title>
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
   <style>
     :root {
       --primary: #6366f1;
@@ -21,7 +23,7 @@
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
     }
-    
+
     * {
       box-sizing: border-box;
     }
@@ -43,7 +45,7 @@
       gap: 18px;
       align-items: start;
     }
-    
+
     @media (max-width: 1120px) {
       .container {
         grid-template-columns: 1fr;
@@ -56,6 +58,7 @@
       margin-bottom: 20px;
       position: relative;
     }
+
     .app-header h2 {
       margin: 0;
       font-weight: 800;
@@ -65,6 +68,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
     .app-header p {
       margin: 5px 0 0 0;
       color: var(--text-muted);
@@ -94,7 +98,7 @@
         overflow-y: visible;
       }
     }
-    
+
     .panel-title {
       font-size: 17px;
       font-weight: 700;
@@ -107,7 +111,7 @@
       border-bottom: 1px solid var(--border-color);
       padding-bottom: 12px;
     }
-    
+
     .panel-title span.badge-pill {
       background: rgba(99, 102, 241, 0.15);
       color: var(--primary);
@@ -123,7 +127,7 @@
     .form-group {
       margin-bottom: 16px;
     }
-    
+
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -135,7 +139,7 @@
         grid-template-columns: 1fr;
       }
     }
-    
+
     label {
       display: block;
       font-size: 12px;
@@ -144,8 +148,12 @@
       color: #cbd5e1;
       letter-spacing: 0.2px;
     }
-    
-    input[type="text"], input[type="number"], select, textarea {
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -156,8 +164,12 @@
       font-size: 13px;
       transition: all 0.2s ease;
     }
-    
-    input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="password"]:focus,
+    select:focus,
+    textarea:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
@@ -198,9 +210,11 @@
       color: #e2e8f0;
       transition: border-color 0.2s ease;
     }
+
     .toggle-card:hover {
       border-color: rgba(99, 102, 241, 0.45);
     }
+
     .toggle-card input[type="checkbox"] {
       width: 15px;
       height: 15px;
@@ -221,7 +235,7 @@
       border: 1px solid var(--border-color);
       margin-bottom: 20px;
     }
-    
+
     .color-picker-item {
       display: flex;
       flex-direction: column;
@@ -233,7 +247,7 @@
       border: 1px solid rgba(255, 255, 255, 0.05);
       gap: 6px;
     }
-    
+
     .color-picker-item input[type="color"] {
       border: none;
       width: 100%;
@@ -243,7 +257,7 @@
       background: none;
       padding: 0;
     }
-    
+
     .color-picker-item span {
       font-size: 10.5px;
       font-weight: 700;
@@ -308,12 +322,12 @@
       position: relative;
       transition: all 0.2s ease;
     }
-    
+
     .nhacai-card:hover {
       border-color: rgba(99, 102, 241, 0.45);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
     }
-    
+
     .nhacai-card-header {
       display: flex;
       justify-content: space-between;
@@ -324,7 +338,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    
+
     .nhacai-badge-num {
       font-weight: 800;
       font-size: 12.5px;
@@ -351,16 +365,18 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
+
     .btn-mini:hover:not(:disabled) {
       background: rgba(99, 102, 241, 0.25);
       color: #ffffff;
       border-color: rgba(99, 102, 241, 0.5);
     }
+
     .btn-mini:disabled {
       opacity: 0.35;
       cursor: not-allowed;
     }
-    
+
     .nhacai-inputs-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -380,11 +396,12 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
+
     .btn-delete:hover {
       background: #ef4444;
       color: white;
     }
-    
+
     .btn-add {
       background: rgba(16, 185, 129, 0.1);
       color: #10b981;
@@ -399,11 +416,12 @@
       margin-bottom: 22px;
       transition: all 0.2s ease;
     }
+
     .btn-add:hover {
       background: rgba(16, 185, 129, 0.18);
       border-color: #10b981;
     }
-    
+
     .btn-action-generate {
       background: linear-gradient(135deg, var(--primary), var(--primary-hover));
       color: white;
@@ -419,6 +437,7 @@
       box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
       transition: all 0.2s ease;
     }
+
     .btn-action-generate:hover {
       transform: translateY(-2px);
       box-shadow: 0 12px 24px rgba(99, 102, 241, 0.4);
@@ -436,6 +455,7 @@
       transition: all 0.2s ease;
       margin-top: 8px;
     }
+
     .btn-import:hover {
       background: #475569;
       border-color: #64748b;
@@ -467,7 +487,7 @@
         zoom: 0.84;
       }
     }
-    
+
     .code-output {
       width: 100%;
       height: 160px;
@@ -489,6 +509,7 @@
       gap: 8px;
       margin-top: 10px;
     }
+
     .checkbox-container input[type="checkbox"] {
       width: 15px;
       height: 15px;
@@ -509,7 +530,7 @@
       display: none;
       animation: fadeIn 0.2s ease;
     }
-    
+
     .status-msg {
       font-size: 12px;
       margin-top: 6px;
@@ -525,7 +546,7 @@
       border-radius: 10px;
       border: 1px solid var(--border-color);
     }
-    
+
     .tab-btn {
       flex: 1;
       background: transparent;
@@ -538,11 +559,11 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    
+
     .tab-btn:hover {
       color: #ffffff;
     }
-    
+
     .tab-btn.active {
       background: var(--primary);
       color: #ffffff;
@@ -561,7 +582,7 @@
       transition: all 0.2s ease;
       text-align: center;
     }
-    
+
     .btn-action-sub:hover {
       background: rgba(56, 189, 248, 0.25);
       transform: translateY(-1px);
@@ -579,6 +600,7 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
+
     .btn-copy-tab:hover {
       background: rgba(16, 185, 129, 0.3);
     }
@@ -589,12 +611,87 @@
       border-top: 1px dashed rgba(255, 255, 255, 0.1);
     }
 
+    /* Khu vực Kết nối WordPress */
+    .wp-deploy-box {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.78), rgba(30, 41, 59, 0.55));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .wp-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-wp-pull {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-wp-pull:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-wp-push {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .btn-wp-push:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-wp-pull:disabled,
+    .btn-wp-push:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .wp-status-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-5px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
   </style>
 </head>
+
 <body>
 
   <div class="app-header">
@@ -603,9 +700,67 @@
   </div>
 
   <div class="container">
-    
+
     <!-- CẤU HÌNH BÊN TRÁI -->
     <div class="panel">
+      <!-- KẾT NỐI & ĐẨY TỰ ĐỘNG LÊN WORDPRESS -->
+      <div class="panel-title">
+        Kết Nối & Đẩy Thẳng Lên WordPress
+        <span class="badge-pill" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">Auto WP</span>
+      </div>
+      <div class="wp-deploy-box">
+        <div class="form-group" style="margin-bottom: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+            <label style="margin: 0;">Chọn nhanh site đã lưu</label>
+            <button type="button" class="btn-mini" onclick="deleteSavedWpSite()"
+              title="Xóa site đang chọn khỏi bộ nhớ trình duyệt">Xóa site lưu</button>
+          </div>
+          <select id="wp-saved-sites" onchange="selectSavedWpSite(this.value)">
+            <option value="">-- Nhập trang WordPress mới --</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 10px;">
+          <label>Tên miền WordPress (URL)</label>
+          <input type="text" id="wp-site-url" value="https://dabet.sa.com" placeholder="https://tenmien.com">
+        </div>
+
+        <div class="form-row" style="margin-bottom: 10px;">
+          <div>
+            <label>Tài khoản WP Admin</label>
+            <input type="text" id="wp-username" value="admin" placeholder="admin">
+          </div>
+          <div>
+            <label>Mật khẩu WP</label>
+            <input type="password" id="wp-password" value="" placeholder="Nhập mật khẩu...">
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-bottom: 8px;">
+          <div>
+            <label>Trang đích (Trống = Trang Chủ)</label>
+            <input type="text" id="wp-target-page" value="" placeholder="Để trống = Trang Chủ, hoặc ID / slug">
+          </div>
+          <div>
+            <label>Chế độ đồng bộ CSS</label>
+            <select id="wp-css-mode">
+              <option value="customizer_only" selected>Tách chuẩn (HTML vào bài + CSS vào Giao diện)</option>
+              <option value="customizer_and_inline">Kép (Lưu cả CSS Giao diện + Style gộp)</option>
+              <option value="inline_only">Chỉ nhúng Gộp (HTML + Style trong bài)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="wp-btn-row">
+          <button type="button" class="btn-wp-pull" id="btn-wp-pull" onclick="pullFromWordPress()">⬇ Lấy Widget Từ
+            Web</button>
+          <button type="button" class="btn-wp-push" id="btn-wp-push" onclick="pushToWordPress()">🚀 Đẩy Lên
+            WordPress</button>
+        </div>
+
+        <div id="wp-status-box" class="wp-status-box"></div>
+      </div>
+
       <!-- KHU VỰC IMPORT MÃ CŨ -->
       <div class="panel-title">
         Nhập Mã HTML Đã Có
@@ -613,7 +768,9 @@
       </div>
       <div class="form-group">
         <label>Dán đoạn mã widget HTML (mẫu mới 2 cột hoặc mẫu cũ) vào đây</label>
-        <textarea id="import-html-code" placeholder="Dán đoạn mã nhúng <div id=&quot;top10-nhacai-widget&quot;>... hoặc <div class=&quot;row&quot;>... vào đây" style="height: 85px; font-family: monospace; font-size: 11px;"></textarea>
+        <textarea id="import-html-code"
+          placeholder="Dán đoạn mã nhúng <div id=&quot;top10-nhacai-widget&quot;>... hoặc <div class=&quot;row&quot;>... vào đây"
+          style="height: 85px; font-family: monospace; font-size: 11px;"></textarea>
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
           <button class="btn-import" onclick="importOldWidgetHTML()">Import & Khôi phục dữ liệu</button>
           <span id="import-status-msg" class="status-msg"></span>
@@ -645,14 +802,16 @@
         </label>
       </div>
 
-      <div id="header-config-fields" style="display: none; background: rgba(15, 23, 42, 0.45); padding: 14px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 16px;">
+      <div id="header-config-fields"
+        style="display: none; background: rgba(15, 23, 42, 0.45); padding: 14px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 16px;">
         <div class="form-group">
           <label>Tiêu đề bảng xếp hạng</label>
           <input type="text" id="cfg-title" value="Top Nhà Cái & Cổng Game Uy Tín Nhất 2026">
         </div>
         <div class="form-group" style="margin-bottom: 0;">
           <label>Mô tả ngắn bên dưới tiêu đề</label>
-          <input type="text" id="cfg-desc" value="Cập nhật tự động dựa trên đánh giá người dùng, khuyến mãi và tốc độ nạp rút">
+          <input type="text" id="cfg-desc"
+            value="Cập nhật tự động dựa trên đánh giá người dùng, khuyến mãi và tốc độ nạp rút">
         </div>
       </div>
 
@@ -680,10 +839,11 @@
           <input type="text" id="cfg-btn-rev-label" value="Xem Review">
         </div>
       </div>
-      
+
       <div class="form-group">
         <label>Đường dẫn thư mục chứa Logo mặc định (Logo Base URL)</label>
-        <input type="text" id="cfg-logo-base" value="https://m.fafa007super.com/wp-content/uploads/" placeholder="Ví dụ: https://tenmien.com/wp-content/uploads/">
+        <input type="text" id="cfg-logo-base" value="https://m.fafa007super.com/wp-content/uploads/"
+          placeholder="Ví dụ: https://tenmien.com/wp-content/uploads/">
       </div>
 
       <label style="margin-top: 18px;">Tùy chỉnh màu sắc hiển thị</label>
@@ -707,21 +867,24 @@
         <div class="color-picker-item">
           <input type="color" id="cfg-color-card-bg" value="#ffffff">
           <span>Nền Thẻ Card</span>
-          <label style="margin: 2px 0 0 0; font-size: 10px; display: flex; align-items: center; gap: 4px; color: var(--text-muted); cursor: pointer;">
+          <label
+            style="margin: 2px 0 0 0; font-size: 10px; display: flex; align-items: center; gap: 4px; color: var(--text-muted); cursor: pointer;">
             <input type="checkbox" id="cfg-color-card-bg-trans"> Trong suốt
           </label>
         </div>
         <div class="color-picker-item">
           <input type="color" id="cfg-color-border" value="#e6e6e6">
           <span>Viền Thẻ Card</span>
-          <label style="margin: 2px 0 0 0; font-size: 10px; display: flex; align-items: center; gap: 4px; color: var(--text-muted); cursor: pointer;">
+          <label
+            style="margin: 2px 0 0 0; font-size: 10px; display: flex; align-items: center; gap: 4px; color: var(--text-muted); cursor: pointer;">
             <input type="checkbox" id="cfg-color-border-trans"> Trong suốt
           </label>
         </div>
         <div class="color-picker-item">
           <input type="color" id="cfg-color-bg" value="#ffffff">
           <span>Nền Tổng Widget</span>
-          <label style="margin: 2px 0 0 0; font-size: 10px; display: flex; align-items: center; gap: 4px; color: var(--text-muted); cursor: pointer;">
+          <label
+            style="margin: 2px 0 0 0; font-size: 10px; display: flex; align-items: center; gap: 4px; color: var(--text-muted); cursor: pointer;">
             <input type="checkbox" id="cfg-color-bg-trans" checked> Trong suốt
           </label>
         </div>
@@ -740,14 +903,19 @@
       </div>
 
       <!-- QUẢN LÝ DỮ LIỆU 2 CỘT -->
-      <div class="panel-title" style="margin-top: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+      <div class="panel-title"
+        style="margin-top: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
         <div>
           Danh Sách Dữ Liệu 2 Cột
-          <span class="badge-pill" style="background: rgba(16, 185, 129, 0.15); color: #10b981; margin-left: 6px;">Dữ Liệu</span>
+          <span class="badge-pill" style="background: rgba(16, 185, 129, 0.15); color: #10b981; margin-left: 6px;">Dữ
+            Liệu</span>
         </div>
         <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-          <button type="button" class="btn-import" style="margin: 0; padding: 5px 10px; font-size: 11px;" onclick="randomizeAllPromos()" title="Random câu khuyến mãi cho cột đang chọn">Random Promo (Cột này)</button>
-          <button type="button" class="btn-import" style="margin: 0; padding: 5px 10px; font-size: 11px;" onclick="randomizeAllVotesDescending()" title="Random lượt vote giảm dần">Random Vote</button>
+          <button type="button" class="btn-import" style="margin: 0; padding: 5px 10px; font-size: 11px;"
+            onclick="randomizeAllPromos()" title="Random câu khuyến mãi cho cột đang chọn">Random Promo (Cột
+            này)</button>
+          <button type="button" class="btn-import" style="margin: 0; padding: 5px 10px; font-size: 11px;"
+            onclick="randomizeAllVotesDescending()" title="Random lượt vote giảm dần">Random Vote</button>
         </div>
       </div>
 
@@ -759,9 +927,9 @@
           Cột Phải: Cổng Game <span class="col-count-badge" id="count-right">0</span>
         </button>
       </div>
-      
+
       <div id="nhacai-list"></div>
-      
+
       <button class="btn-add" id="btn-add-row" onclick="addNewRow()">+ Thêm Mục Mới Vào Cột Trái (Nhà Cái)</button>
 
       <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -783,20 +951,22 @@
       <div class="preview-box">
         <div class="preview-zoom-stage" id="widget-preview-area"></div>
       </div>
-      
+
       <div class="panel-title" style="margin-top: 28px;">
         Mã Tự Động Sinh
         <span class="badge-pill" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">Code</span>
       </div>
-      
+
       <div class="code-tabs">
-        <button type="button" class="tab-btn active" id="tab-btn-full" onclick="switchCodeTab('full')">HTML + CSS (Gộp)</button>
+        <button type="button" class="tab-btn active" id="tab-btn-full" onclick="switchCodeTab('full')">HTML + CSS
+          (Gộp)</button>
         <button type="button" class="tab-btn" id="tab-btn-html" onclick="switchCodeTab('html')">Mã HTML Riêng</button>
         <button type="button" class="tab-btn" id="tab-btn-css" onclick="switchCodeTab('css')">Mã CSS Riêng</button>
       </div>
-      
+
       <textarea class="code-output" id="code-output-area" readonly onclick="this.select()"></textarea>
-      <button type="button" class="btn-copy-tab" style="margin-top: 10px;" onclick="copyCurrentTabCode()">Copy Mã Đang Chọn</button>
+      <button type="button" class="btn-copy-tab" style="margin-top: 10px;" onclick="copyCurrentTabCode()">Copy Mã Đang
+        Chọn</button>
     </div>
 
   </div>
@@ -1080,10 +1250,10 @@
     }
 
     // Khôi phục thông minh từ cả mã HTML mẫu mới (2 cột casino-card) lẫn mẫu cũ (top10-item)
-    function importOldWidgetHTML() {
+    function importOldWidgetHTML(convertLegacyToClean2Col = false) {
       const rawHTML = document.getElementById("import-html-code").value.trim();
       const statusEl = document.getElementById("import-status-msg");
-      
+
       if (!rawHTML) {
         statusEl.style.color = "#ef4444";
         statusEl.textContent = "Vui lòng dán đoạn mã HTML cần khôi phục!";
@@ -1094,12 +1264,11 @@
         const parser = new DOMParser();
         const doc = parser.parseFromString(rawHTML, "text/html");
         const root = doc.getElementById("top10-nhacai-widget") || doc.querySelector(".top10-widget-container") || doc.body;
+        const isLegacy1Col = !!root.querySelector(".top10-item") && !root.querySelector(".casino-card");
 
         // 1. Kiểm tra Header tùy chọn
         const headerEl = root.querySelector(".top10-header");
         if (headerEl) {
-          document.getElementById("cfg-show-header").checked = true;
-          document.getElementById("header-config-fields").style.display = "block";
           const h2 = headerEl.querySelector("h2");
           if (h2) {
             const span = h2.querySelector("span");
@@ -1107,14 +1276,17 @@
           }
           const p = headerEl.querySelector("p");
           if (p) document.getElementById("cfg-desc").value = p.textContent.trim();
+          const shouldShowHeader = !(convertLegacyToClean2Col && isLegacy1Col);
+          document.getElementById("cfg-show-header").checked = shouldShowHeader;
+          document.getElementById("header-config-fields").style.display = shouldShowHeader ? "block" : "none";
         } else {
           document.getElementById("cfg-show-header").checked = false;
           document.getElementById("header-config-fields").style.display = "none";
         }
 
-        // 2. Đọc cấu hình CSS
+        // 2. Đọc cấu hình CSS (chỉ đọc màu thẻ/nút nếu là mẫu 2 cột mới để không bị dính nền transparent/viền đỏ của mẫu 1 cột cũ)
         const styleTag = root.querySelector("style") || doc.querySelector("style");
-        if (styleTag) {
+        if (styleTag && !(convertLegacyToClean2Col && isLegacy1Col)) {
           const cssText = styleTag.innerHTML;
           const maxWidthMatch = cssText.match(/max-width:\s*(\d+)px/i);
           if (maxWidthMatch && maxWidthMatch[1]) {
@@ -1136,6 +1308,19 @@
           if (btnColorMatch && btnColorMatch[1]) {
             document.getElementById("cfg-color-btn").value = btnColorMatch[1];
           }
+        } else if (convertLegacyToClean2Col && isLegacy1Col) {
+          // Reset về giao diện thẻ trắng + nút Đăng Ký đỏ chuẩn 2 cột
+          document.getElementById("cfg-max-width").value = "1220";
+          document.getElementById("cfg-color-card-bg-trans").checked = false;
+          document.getElementById("cfg-color-card-bg").value = "#ffffff";
+          document.getElementById("cfg-color-border-trans").checked = false;
+          document.getElementById("cfg-color-border").value = "#e6e6e6";
+          document.getElementById("cfg-color-bg-trans").checked = true;
+          document.getElementById("cfg-color-btn").value = "#ff1f1f";
+          document.getElementById("cfg-color-text-main").value = "#111111";
+          document.getElementById("cfg-color-text-muted").value = "#777777";
+          document.getElementById("cfg-btn-bet-label").value = "Đăng Ký";
+          document.getElementById("cfg-btn-rev-label").value = "Xem Review";
         }
 
         // Hàm parse 1 thẻ card bất kỳ (.casino-card hoặc .top10-item)
@@ -1178,11 +1363,13 @@
           // Buttons
           const btnBet = el.querySelector(".btn-register, .top10-btn-bet, .casino-buttons a:first-child");
           const btnRev = el.querySelector(".btn-review, .top10-btn-rev, .casino-buttons a:last-child");
-          if (btnBet && btnBet.textContent.trim()) {
-            document.getElementById("cfg-btn-bet-label").value = btnBet.textContent.trim();
-          }
-          if (btnRev && btnRev !== btnBet && btnRev.textContent.trim()) {
-            document.getElementById("cfg-btn-rev-label").value = btnRev.textContent.trim();
+          if (!(convertLegacyToClean2Col && isLegacy1Col)) {
+            if (btnBet && btnBet.textContent.trim()) {
+              document.getElementById("cfg-btn-bet-label").value = btnBet.textContent.trim();
+            }
+            if (btnRev && btnRev !== btnBet && btnRev.textContent.trim()) {
+              document.getElementById("cfg-btn-rev-label").value = btnRev.textContent.trim();
+            }
           }
 
           const badge = el.querySelector(".top10-badge-top, .casino-badge");
@@ -1219,10 +1406,16 @@
         }
 
         // Tự động nhận diện các thành phần bật/tắt
-        document.getElementById("cfg-show-rating").checked = !!root.querySelector(".top10-rating");
-        document.getElementById("cfg-show-badge").checked = !!root.querySelector(".top10-badge-top, .casino-badge");
-        const rankNodes = Array.from(root.querySelectorAll(".top10-rank, .rank"));
-        document.getElementById("cfg-show-rank").checked = rankNodes.some(r => r.textContent.trim().length > 0);
+        if (convertLegacyToClean2Col && isLegacy1Col) {
+          document.getElementById("cfg-show-rating").checked = false;
+          document.getElementById("cfg-show-badge").checked = false;
+          document.getElementById("cfg-show-rank").checked = false;
+        } else {
+          document.getElementById("cfg-show-rating").checked = !!root.querySelector(".top10-rating");
+          document.getElementById("cfg-show-badge").checked = !!root.querySelector(".top10-badge-top, .casino-badge");
+          const rankNodes = Array.from(root.querySelectorAll(".top10-rank, .rank"));
+          document.getElementById("cfg-show-rank").checked = rankNodes.some(r => r.textContent.trim().length > 0);
+        }
 
         // Kiểm tra xem HTML có chia 2 cột (.top10-col hoặc Flatsome .col) không
         const colContainers = root.querySelectorAll(".top10-col, .col");
@@ -1418,7 +1611,6 @@
   margin: 16px auto;
   padding: ${isBgTrans ? '0 10px' : '20px'};
   background: ${colorBg};
-  border-radius: 16px;
   color: ${colorTextMain};
 }
 #top10-nhacai-widget * {
@@ -1750,7 +1942,7 @@ ${rightCards}
       if (el) el.addEventListener("change", updatePreview);
     });
 
-    document.getElementById("cfg-show-header").addEventListener("change", function() {
+    document.getElementById("cfg-show-header").addEventListener("change", function () {
       document.getElementById("header-config-fields").style.display = this.checked ? "block" : "none";
       updatePreview();
     });
@@ -1761,8 +1953,191 @@ ${rightCards}
       });
     });
 
+    // ================== KẾT NỐI TỰ ĐỘNG WORDPRESS ==================
+    const WP_STORAGE_KEY = "top10_saved_wp_sites_v1";
+
+    function getSavedWpSites() {
+      try {
+        return JSON.parse(localStorage.getItem(WP_STORAGE_KEY) || "[]");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveCurrentWpSiteProfile() {
+      const siteUrl = document.getElementById("wp-site-url").value.trim().replace(/\/+$/, "");
+      const username = document.getElementById("wp-username").value.trim();
+      const password = document.getElementById("wp-password").value;
+      const targetPage = document.getElementById("wp-target-page").value.trim();
+      if (!siteUrl || !username) return;
+
+      const list = getSavedWpSites();
+      const existingIdx = list.findIndex(s => s.siteUrl.toLowerCase() === siteUrl.toLowerCase());
+      const entry = { siteUrl, username, password, targetPage };
+      if (existingIdx >= 0) {
+        list[existingIdx] = entry;
+      } else {
+        list.unshift(entry);
+      }
+      localStorage.setItem(WP_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+      renderSavedWpSitesDropdown(siteUrl);
+    }
+
+    function renderSavedWpSitesDropdown(selectedUrl = "") {
+      const sel = document.getElementById("wp-saved-sites");
+      if (!sel) return;
+      const list = getSavedWpSites();
+      sel.innerHTML = `<option value="">-- Chọn nhanh site đã lưu (${list.length}) --</option>` +
+        list.map(s => `<option value="${escapeHtmlAttr(s.siteUrl)}" ${s.siteUrl === selectedUrl ? "selected" : ""}>${escapeHtmlAttr(s.siteUrl)} (${escapeHtmlAttr(s.username)})</option>`).join("");
+    }
+
+    function selectSavedWpSite(siteUrl) {
+      if (!siteUrl) return;
+      const found = getSavedWpSites().find(s => s.siteUrl === siteUrl);
+      if (!found) return;
+      document.getElementById("wp-site-url").value = found.siteUrl || "";
+      document.getElementById("wp-username").value = found.username || "";
+      document.getElementById("wp-password").value = found.password || "";
+      document.getElementById("wp-target-page").value = found.targetPage || "";
+    }
+
+    function deleteSavedWpSite() {
+      const currentUrl = document.getElementById("wp-site-url").value.trim().replace(/\/+$/, "");
+      const filtered = getSavedWpSites().filter(s => s.siteUrl.toLowerCase() !== currentUrl.toLowerCase());
+      localStorage.setItem(WP_STORAGE_KEY, JSON.stringify(filtered));
+      renderSavedWpSitesDropdown("");
+      showWpStatus("info", "Đã xóa thông tin trang khỏi danh sách lưu nhanh.");
+    }
+
+    function showWpStatus(type, htmlMsg) {
+      const box = document.getElementById("wp-status-box");
+      if (!box) return;
+      box.style.display = "block";
+      if (type === "success") {
+        box.style.background = "rgba(16, 185, 129, 0.16)";
+        box.style.border = "1px solid rgba(16, 185, 129, 0.45)";
+        box.style.color = "#34d399";
+      } else if (type === "error") {
+        box.style.background = "rgba(239, 68, 68, 0.16)";
+        box.style.border = "1px solid rgba(239, 68, 68, 0.45)";
+        box.style.color = "#fca5a5";
+      } else {
+        box.style.background = "rgba(56, 189, 248, 0.14)";
+        box.style.border = "1px solid rgba(56, 189, 248, 0.4)";
+        box.style.color = "#7dd3fc";
+      }
+      box.innerHTML = htmlMsg;
+    }
+
+    function getWpApiBase() {
+      if (window.location.protocol === "file:") {
+        return "http://localhost:3456";
+      }
+      return "";
+    }
+
+    async function pullFromWordPress() {
+      const btn = document.getElementById("btn-wp-pull");
+      const siteUrl = document.getElementById("wp-site-url").value.trim();
+      const username = document.getElementById("wp-username").value.trim();
+      const password = document.getElementById("wp-password").value;
+      const targetPage = document.getElementById("wp-target-page").value.trim();
+
+      btn.disabled = true;
+      showWpStatus("info", "⏳ Đang đăng nhập WordPress và đọc dữ liệu trang...");
+
+      try {
+        const resp = await fetch(`${getWpApiBase()}/api/wp/pull`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ siteUrl, username, password, targetPage })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.error || "Không thể kết nối tới WordPress");
+        }
+
+        saveCurrentWpSiteProfile();
+
+        if (data.hasExistingWidget && data.widgetHtml) {
+          document.getElementById("import-html-code").value = data.widgetHtml;
+          importOldWidgetHTML(true);
+          showWpStatus(
+            "success",
+            `✅ Đã tải dữ liệu Widget từ <b>${escapeHtmlAttr(data.postTitle)}</b> (ID #${data.postId}) về Tool thành công! Bạn có thể chỉnh sửa rồi bấm <b>Đẩy Lên WordPress</b>.`
+          );
+        } else {
+          showWpStatus(
+            "info",
+            `ℹ️ Đã kết nối tới <b>${escapeHtmlAttr(data.postTitle)}</b> (ID #${data.postId}), trang này chưa có Widget cũ. Bấm <b>Đẩy Lên WordPress</b> để chèn mới!`
+          );
+        }
+      } catch (err) {
+        const hint = err.message.includes("Failed to fetch")
+          ? "Hãy chạy lệnh <code>npm start</code> (node server.js) rồi mở <code>http://localhost:3456</code> để dùng tính năng đẩy tự động!"
+          : escapeHtmlAttr(err.message);
+        showWpStatus("error", `❌ ${hint}`);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function pushToWordPress() {
+      const btn = document.getElementById("btn-wp-push");
+      const siteUrl = document.getElementById("wp-site-url").value.trim();
+      const username = document.getElementById("wp-username").value.trim();
+      const password = document.getElementById("wp-password").value;
+      const targetPage = document.getElementById("wp-target-page").value.trim();
+      const cssSyncMode = document.getElementById("wp-css-mode").value;
+
+      btn.disabled = true;
+      showWpStatus("info", "🚀 Đang đăng nhập và đồng bộ HTML + CSS thẳng lên WordPress...");
+
+      try {
+        const resp = await fetch(`${getWpApiBase()}/api/wp/push`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            siteUrl,
+            username,
+            password,
+            targetPage,
+            cssSyncMode,
+            htmlCode: buildHTMLOnlyCode(),
+            cssCode: buildCSSCode(),
+            fullCode: buildFullCode()
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.error || "Cập nhật thất bại");
+        }
+
+        saveCurrentWpSiteProfile();
+
+        const actionLabel = data.action === "replaced_existing"
+          ? "Đã cập nhật đè lên Widget cũ"
+          : "Đã chèn Widget mới vào trang";
+        const cssLabel = data.cssCustomizerSaved ? " + Đã lưu CSS vào Giao diện (Additional CSS)" : "";
+
+        showWpStatus(
+          "success",
+          `🎉 <b>Thành công!</b> ${actionLabel}${cssLabel} tại trang <b>${escapeHtmlAttr(data.postTitle)}</b>.<br>👉 <a href="${escapeHtmlAttr(data.postLink)}" target="_blank" style="color:#fde047;text-decoration:underline;">Mở xem trực tiếp trên Website ↗</a>`
+        );
+      } catch (err) {
+        const hint = err.message.includes("Failed to fetch")
+          ? "Hãy chạy lệnh <code>npm start</code> (node server.js) rồi mở <code>http://localhost:3456</code> để dùng tính năng đẩy tự động!"
+          : escapeHtmlAttr(err.message);
+        showWpStatus("error", `❌ ${hint}`);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     // Khởi tạo ban đầu
+    renderSavedWpSitesDropdown();
     renderRows();
   </script>
 </body>
+
 </html>
