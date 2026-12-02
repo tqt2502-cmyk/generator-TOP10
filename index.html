@@ -892,7 +892,7 @@
         </div>
         <div class="color-picker-item">
           <input type="color" id="cfg-color-text-main" value="#111111">
-          <span>Màu Tên H3</span>
+          <span>Màu Tên Brand</span>
         </div>
         <div class="color-picker-item">
           <input type="color" id="cfg-color-text-muted" value="#777777">
@@ -1102,7 +1102,7 @@
           
           <div class="form-row" style="margin-bottom: 12px;">
             <div>
-              <label>Tiêu đề hiển thị (H3)</label>
+              <label>Tên hiển thị (Chữ đậm)</label>
               <input type="text" value="${escapeHtmlAttr(item.name)}" oninput="updateField(${index}, 'name', this.value)">
             </div>
             <div>
@@ -1327,7 +1327,7 @@
 
         // Hàm parse 1 thẻ card bất kỳ (.casino-card hoặc .top10-item)
         function parseSingleCard(el, index, descVotes, commonBase) {
-          const nameEl = el.querySelector(".casino-info h3, .top10-info h3, h3, h4, strong");
+          const nameEl = el.querySelector(".casino-title, .casino-info h3, .top10-info h3, h3, h4, strong");
           const name = nameEl ? nameEl.textContent.trim() : `Nhà cái #${index + 1}`;
 
           const imgEl = el.querySelector(".casino-logo img, .top10-logo-container img, img");
@@ -1345,7 +1345,7 @@
             const infoEl = el.querySelector(".casino-info");
             if (infoEl) {
               const clone = infoEl.cloneNode(true);
-              clone.querySelectorAll("h3, .top10-rating").forEach(n => n.remove());
+              clone.querySelectorAll(".casino-title, h3, .top10-rating").forEach(n => n.remove());
               promo = clone.textContent.trim();
             }
           }
@@ -1690,7 +1690,7 @@
   line-height: 1.45;
   color: ${colorTextMuted};
 }
-#top10-nhacai-widget .casino-info h3 {
+#top10-nhacai-widget .casino-title {
   margin: 0 0 2px 0;
   font-size: 16px;
   font-weight: 800;
@@ -1787,7 +1787,7 @@
     width: 60px;
     height: 60px;
   }
-  #top10-nhacai-widget .casino-info h3 {
+  #top10-nhacai-widget .casino-title {
     font-size: 16px;
   }
 }
@@ -1842,7 +1842,7 @@
       return `      <div class="casino-card">${badgeHTML}${rankHTML}
         <div class="casino-logo">${logoHTML}</div>
         <div class="casino-info">
-          <h3>${escapeHtmlAttr(item.name)}</h3>${ratingHTML}
+          <div class="casino-title">${escapeHtmlAttr(item.name)}</div>${ratingHTML}
           <div class="casino-desc">${escapeHtmlAttr(item.promo)}</div>
         </div>
         <div class="casino-buttons">
